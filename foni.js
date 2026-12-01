@@ -61,3 +61,96 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
     return r;
   };
 })();
+
+/* 1.9.105 — «Σου χρωστάνε»: «Αιτιολογία» αντί για «Για τι», λεπτομέρειες με πάτημα, λογαριασμοί τράπεζας στην υπενθύμιση */
+(function(){
+  const TR={
+    "Χωρίς αιτιολογία":{en:"No reason given",bg:"Без основание",de:"Kein Verwendungszweck",es:"Sin concepto",fr:"Sans motif",it:"Nessuna causale",ro:"Fără motiv",sq:"Pa arsye"},
+    "Αρχικό ποσό":{en:"Original amount",bg:"Първоначална сума",de:"Ursprünglicher Betrag",es:"Importe inicial",fr:"Montant initial",it:"Importo iniziale",ro:"Suma inițială",sq:"Shuma fillestare"},
+    "Έδωσε ήδη":{en:"Already paid",bg:"Вече платено",de:"Bereits gezahlt",es:"Ya pagado",fr:"Déjà payé",it:"Già pagato",ro:"Deja plătit",sq:"Paguar tashmë"},
+    "Μένουν":{en:"Remaining",bg:"Остават",de:"Offen",es:"Pendiente",fr:"Reste",it:"Restano",ro:"Rămân",sq:"Mbeten"},
+    "Πάτα πάνω σε μια οφειλή για να δεις την αιτιολογία και τις λεπτομέρειες.":{en:"Tap a debt to see the reason and details.",bg:"Докосни дълг, за да видиш основанието и подробностите.",de:"Tippe auf eine Forderung, um Verwendungszweck und Details zu sehen.",es:"Toca una deuda para ver el concepto y los detalles.",fr:"Touche une dette pour voir le motif et les détails.",it:"Tocca un debito per vedere la causale e i dettagli.",ro:"Atinge o datorie ca să vezi motivul și detaliile.",sq:"Prek një borxh për të parë arsyen dhe hollësitë."},
+    "Λογαριασμός για κατάθεση στο μήνυμα":{en:"Bank account for payment in the message",bg:"Банкова сметка за плащане в съобщението",de:"Bankkonto für die Zahlung in der Nachricht",es:"Cuenta para el pago en el mensaje",fr:"Compte pour le paiement dans le message",it:"Conto per il pagamento nel messaggio",ro:"Cont pentru plată în mesaj",sq:"Llogaria për pagesë në mesazh"},
+    "Διάλεξε όσους λογαριασμούς θέλεις να δει ο άλλος για να σου καταθέσει. Θα θυμάμαι την επιλογή σου.":{en:"Choose the accounts the other person should see to pay you. Your choice is remembered.",bg:"Избери сметките, които другият да види, за да ти плати. Изборът се запомня.",de:"Wähle die Konten, die die andere Person sehen soll, um dir zu zahlen. Deine Auswahl wird gemerkt.",es:"Elige las cuentas que verá la otra persona para pagarte. Se recordará tu elección.",fr:"Choisis les comptes que l'autre personne verra pour te payer. Ton choix est mémorisé.",it:"Scegli i conti che l'altra persona vedrà per pagarti. La scelta viene ricordata.",ro:"Alege conturile pe care le vede celălalt ca să te plătească. Alegerea se reține.",sq:"Zgjidh llogaritë që do të shohë tjetri për të të paguar. Zgjedhja ruhet."},
+    "Μπορείς να καταθέσεις σε:":{en:"You can pay into:",bg:"Можеш да платиш по:",de:"Du kannst überweisen an:",es:"Puedes ingresar en:",fr:"Tu peux verser sur :",it:"Puoi versare su:",ro:"Poți plăti în:",sq:"Mund të paguash në:"},
+    "Αποστολή":{en:"Send",bg:"Изпрати",de:"Senden",es:"Enviar",fr:"Envoyer",it:"Invia",ro:"Trimite",sq:"Dërgo"},
+    "Τους λογαριασμούς τους προσθέτεις όσους θέλεις από την «🏦 Τράπεζα» κάθε ταμείου.":{en:"Add as many accounts as you like from “🏦 Bank” in each cash book.",bg:"Добавяш колкото искаш сметки от „🏦 Банка“ на всяка каса.",de:"Konten fügst du beliebig über „🏦 Bank“ in jeder Kasse hinzu.",es:"Añade las cuentas que quieras desde «🏦 Banco» de cada caja.",fr:"Ajoute autant de comptes que tu veux depuis « 🏦 Banque » de chaque caisse.",it:"Aggiungi tutti i conti che vuoi da «🏦 Banca» di ogni cassa.",ro:"Adaugi oricâte conturi din „🏦 Bancă” a fiecărei case.",sq:"Shto sa llogari të duash nga «🏦 Banka» e çdo arke."}
+  };
+  const tr=(k,p)=>{let s=k;if(typeof LANG!="undefined"&&LANG!=="el"){const x=TR[k];s=x?(x[LANG]||x.en):T(k)}else if(!TR[k])s=T(k);if(p)for(const a in p)s=s.split("{"+a+"}").join(p[a]);return s};
+  const esc2=v=>typeof esc=="function"?esc(v):String(v);
+  const day=d=>{try{return new Date(d).toLocaleDateString(LOC(),{day:"numeric",month:"long",year:"numeric"})}catch{return""}};
+
+  const install=()=>{
+  /* 1) «Για τι» → «Αιτιολογία» */
+  if(typeof owForm=="function"){
+    const of=owForm;
+    owForm=function(){const r=of.apply(this,arguments);try{const l=document.querySelector('label[for="ow_note"]');if(l)l.textContent=T("Αιτιολογία")}catch{}return r};
+  }
+
+  /* 2) πάτημα στην οφειλή → αιτιολογία και λεπτομέρειες */
+  if(typeof owSheet=="function"){
+    const os=owSheet;
+    owSheet=function(){
+      const r=os.apply(this,arguments);
+      try{
+        const b=document.getElementById("shBody");if(!b)return r;
+        if(b.querySelector(".owrow[data-owid]")){
+          const n=document.createElement("p");n.className="note";n.style.margin="4px 2px 0";n.textContent="👆 "+tr("Πάτα πάνω σε μια οφειλή για να δεις την αιτιολογία και τις λεπτομέρειες.");
+          const first=b.querySelector(".owrow[data-owid]");first.parentNode.insertBefore(n,first);
+          b.querySelectorAll(".owrow[data-owid]").forEach(x=>{x.style.cursor="pointer";x.setAttribute("role","button");x.tabIndex=0});
+        }
+        const prev=b.onclick;
+        b.onclick=ev=>{
+          const row=ev.target.closest&&ev.target.closest(".owrow[data-owid]");
+          if(row&&!ev.target.closest("button")){
+            const o=owList().find(z=>z.id===row.dataset.owid);if(!o)return;
+            const open=row.querySelector(".owdet");
+            b.querySelectorAll(".owdet").forEach(d=>d.remove());
+            if(open)return;
+            const d=document.createElement("div");d.className="owdet";
+            d.style.cssText="flex-basis:100%;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg,#F4F6F8);font-size:14px;line-height:1.45";
+            const kv=(a,v,st)=>`<div style="display:flex;gap:10px;justify-content:space-between"><span style="color:var(--muted,#5B6B7B)">${a}</span><b style="text-align:right;${st||""}">${v}</b></div>`;
+            d.innerHTML=`<div style="font-weight:700;margin-bottom:4px">📝 ${esc2(T("Αιτιολογία"))}</div><div style="white-space:pre-wrap;margin-bottom:8px">${o.note?esc2(o.note):'<i style="color:var(--muted,#5B6B7B)">'+esc2(tr("Χωρίς αιτιολογία"))+"</i>"}</div>`
+              +kv(esc2(T("Από πότε")),esc2(day(o.date)))
+              +kv(esc2(tr("Αρχικό ποσό")),money(+o.amount||0))
+              +(+o.paid>0?kv(esc2(tr("Έδωσε ήδη")),money(+o.paid)):"")
+              +kv(esc2(tr("Μένουν")),money(owLeft(o)),"color:#B91C1C");
+            row.appendChild(d);
+            return;
+          }
+          if(prev)return prev.call(b,ev);
+        };
+      }catch{}
+      return r;
+    };
+  }
+
+  /* 3) λογαριασμοί τράπεζας (όσοι θέλει ο χρήστης) μέσα στην υπενθύμιση */
+  const allAccts=()=>{const out=[],seen=new Set();let ids=[];try{ids=visBooks()}catch{ids=[]}if(typeof pBookId!="undefined"&&!ids.includes(pBookId))ids.unshift(pBookId);
+    for(const id of ids){let bo=null;try{bo=bookObj(id)}catch{}const L=bo&&Array.isArray(bo.accts)?bo.accts:[];
+      for(const a of L){if(!a||a.id==="cash"||a.closed||!a.iban)continue;const k=tbIbanClean(a.iban);if(!k||seen.has(k))continue;seen.add(k);out.push({k,name:a.name||a.bank||"",bank:a.bank||"",holder:a.holder||"",iban:a.iban})}}
+    return out};
+  const acctLines=L=>L.length?"\n\n"+tr("Μπορείς να καταθέσεις σε:")+"\n"+L.map(a=>[a.holder&&T("Δικαιούχος")+": "+a.holder,a.bank,"IBAN: "+tbIbanFmt(a.iban)].filter(Boolean).join("\n")).join("\n\n"):"";
+  async function shareText(t){try{if(navigator.share){await navigator.share({text:t});return}}catch(n){if(n&&n.name==="AbortError")return}try{await navigator.clipboard.writeText(t),toast(T("Το μήνυμα αντιγράφηκε· επικόλλησέ το στο Viber, στο WhatsApp ή σε SMS."))}catch{alert(t)}}
+  if(typeof owRemind=="function"&&typeof tbIbanClean=="function"){
+    const orr=owRemind;
+    owRemind=async function(e){
+      if(!e)return;
+      const A=allAccts();if(!A.length)return orr.apply(this,arguments);
+      const st=S.settings||(S.settings={});
+      let sel=Array.isArray(st.owIbans)?st.owIbans.filter(k=>A.some(a=>a.k===k)):null;
+      if(!sel)sel=[A[0].k];
+      const body=()=>{const L=A.filter(a=>sel.includes(a.k));return `<p class="note" style="margin-top:0">${esc2(tr("Διάλεξε όσους λογαριασμούς θέλεις να δει ο άλλος για να σου καταθέσει. Θα θυμάμαι την επιλογή σου."))}</p>
+        <label style="margin-top:4px">${esc2(tr("Λογαριασμός για κατάθεση στο μήνυμα"))}</label>
+        ${A.map(a=>`<label class="toggle" style="margin:6px 0"><input type="checkbox" data-owib="${a.k}" ${sel.includes(a.k)?"checked":""}> 🏦 ${esc2(a.name||a.bank)} <span style="color:var(--muted,#5B6B7B);font-weight:600">…${a.k.slice(-4)}</span></label>`).join("")}
+        <p class="note" style="margin:4px 2px 10px">${esc2(tr("Τους λογαριασμούς τους προσθέτεις όσους θέλεις από την «🏦 Τράπεζα» κάθε ταμείου."))}</p>
+        <div id="ow_prev" style="white-space:pre-wrap;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:14px">${esc2(owRemindText(e)+acctLines(L))}</div>`};
+      openSheet({title:"📨 "+T("Υπενθύμιση")+" · "+esc2(e.name),cancelLabel:T("Πίσω"),onCancel:owSheet,saveLabel:"📨 "+tr("Αποστολή"),saveStyle:"amber",dirtyFn:()=>!0,body:body(),
+        onSave:()=>{st.owIbans=sel.slice();try{write()}catch{}const L=A.filter(a=>sel.includes(a.k));shareText(owRemindText(e)+acctLines(L));setTimeout(owSheet,60);return"replaced"}});
+      const b=document.getElementById("shBody");
+      b&&b.addEventListener("change",ev=>{const c=ev.target.closest&&ev.target.closest("[data-owib]");if(!c)return;sel=A.filter(a=>{const x=b.querySelector(`[data-owib="${a.k}"]`);return x&&x.checked}).map(a=>a.k);const p=document.getElementById("ow_prev");if(p)p.textContent=owRemindText(e)+acctLines(A.filter(a=>sel.includes(a.k)))});
+    };
+  }
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
+})();
