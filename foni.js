@@ -154,3 +154,108 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
 })();
+
+/* 1.9.106 — «Μεταφορά από τον προηγούμενο μήνα» σε όλα τα ταμεία (εκτός Κοινοχρήστων) */
+(function(){
+  const TR={
+    "{m}: περίσσεψαν {a}":{en:"{m}: {a} left over",bg:"{m}: остават {a}",de:"{m}: {a} übrig",es:"{m}: sobraron {a}",fr:"{m} : il reste {a}",it:"{m}: avanzati {a}",ro:"{m}: au rămas {a}",sq:"{m}: tepruan {a}"},
+    "Τι να γίνει με αυτά τα χρήματα;":{en:"What should happen to this money?",bg:"Какво да стане с тези пари?",de:"Was soll mit dem Geld passieren?",es:"¿Qué hacemos con este dinero?",fr:"Que faire de cet argent ?",it:"Cosa fare con questi soldi?",ro:"Ce facem cu acești bani?",sq:"Çfarë të bëhet me këto para?"},
+    "➡️ Μεταφορά σε αυτόν τον μήνα ως έσοδο":{en:"➡️ Carry into this month as income",bg:"➡️ Прехвърли в този месец като приход",de:"➡️ In diesen Monat als Einnahme übertragen",es:"➡️ Pasar a este mes como ingreso",fr:"➡️ Reporter sur ce mois comme recette",it:"➡️ Riporta in questo mese come entrata",ro:"➡️ Reportează în luna aceasta ca venit",sq:"➡️ Kaloje në këtë muaj si të ardhur"},
+    "🏦 Κατάθεση σε τράπεζα":{en:"🏦 Deposit to bank",bg:"🏦 Внеси в банка",de:"🏦 Auf die Bank einzahlen",es:"🏦 Ingresar en el banco",fr:"🏦 Déposer à la banque",it:"🏦 Versa in banca",ro:"🏦 Depune la bancă",sq:"🏦 Depozito në bankë"},
+    "✕ Τίποτα":{en:"✕ Nothing",bg:"✕ Нищо",de:"✕ Nichts",es:"✕ Nada",fr:"✕ Rien",it:"✕ Niente",ro:"✕ Nimic",sq:"✕ Asgjë"},
+    "Να μεταφέρεται αυτόματα κάθε μήνα":{en:"Carry over automatically every month",bg:"Прехвърляй автоматично всеки месец",de:"Jeden Monat automatisch übertragen",es:"Pasar automáticamente cada mes",fr:"Reporter automatiquement chaque mois",it:"Riporta automaticamente ogni mese",ro:"Reportează automat în fiecare lună",sq:"Kaloje automatikisht çdo muaj"},
+    "Φαίνεται μόνο στον μήνα. Δεν μπαίνει στις αναφορές ούτε στο αρχείο για τον λογιστή, για να μη μετρηθεί δύο φορές.":{en:"Shown only in the month. It is not added to reports or the accountant file, so it isn't counted twice.",bg:"Показва се само в месеца. Не влиза в отчетите и във файла за счетоводителя, за да не се брои два пъти.",de:"Nur im Monat sichtbar. Nicht in Berichten oder der Datei für den Steuerberater, damit nichts doppelt zählt.",es:"Solo se ve en el mes. No entra en los informes ni en el archivo para el gestor, para no contarlo dos veces.",fr:"Visible seulement dans le mois. N'entre ni dans les rapports ni dans le fichier pour le comptable, pour ne pas compter deux fois.",it:"Visibile solo nel mese. Non entra nei report né nel file per il commercialista, per non contarlo due volte.",ro:"Se vede doar în lună. Nu intră în rapoarte și nici în fișierul pentru contabil, ca să nu se numere de două ori.",sq:"Shfaqet vetëm në muaj. Nuk hyn në raporte as në skedarin për kontabilistin, që të mos numërohet dy herë."},
+    "μαζί με {a} από τον προηγούμενο μήνα":{en:"including {a} from last month",bg:"включително {a} от предишния месец",de:"inkl. {a} aus dem Vormonat",es:"incluye {a} del mes anterior",fr:"dont {a} du mois précédent",it:"compresi {a} dal mese precedente",ro:"inclusiv {a} din luna trecută",sq:"përfshirë {a} nga muaji i kaluar"},
+    "Υπόλοιπο {m}":{en:"Balance {m}",bg:"Остатък {m}",de:"Rest {m}",es:"Saldo {m}",fr:"Solde {m}",it:"Saldo {m}",ro:"Sold {m}",sq:"Mbetja {m}"},
+    "Μεταφορά από τον προηγούμενο μήνα":{en:"Carry-over from last month",bg:"Прехвърляне от предишния месец",de:"Übertrag aus dem Vormonat",es:"Arrastre del mes anterior",fr:"Report du mois précédent",it:"Riporto dal mese precedente",ro:"Report din luna trecută",sq:"Kalim nga muaji i kaluar"},
+    "Αυτόματη μεταφορά: ναι":{en:"Automatic carry-over: on",bg:"Автоматично прехвърляне: да",de:"Automatischer Übertrag: an",es:"Arrastre automático: sí",fr:"Report automatique : oui",it:"Riporto automatico: sì",ro:"Report automat: da",sq:"Kalim automatik: po"}
+  };
+  const tr=(k,p)=>{let s=k;if(typeof LANG!="undefined"&&LANG!=="el"){const x=TR[k];s=x?(x[LANG]||x.en):T(k)}if(p)for(const a in p)s=s.split("{"+a+"}").join(p[a]);return s};
+  const e2=v=>typeof esc=="function"?esc(v):String(v);
+  const ymOf=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+  const mLbl=d=>{try{return d.toLocaleDateString(LOC(),{month:"long"})+" "+d.getFullYear()}catch{return ymOf(d)}},mNom=d=>{try{return d.toLocaleDateString(LOC(),{month:"long",year:"numeric"})}catch{return ymOf(d)}};
+  const isKoin=()=>{try{return isXB(pBookId)&&xbRaw(pBookId).tpl==="koin"}catch{return!1}};
+  const dec=()=>{const b=PB();return b.carry&&typeof b.carry=="object"?b.carry:(b.carry={})};
+  const monthEnt=s=>{const e=new Date(s.getFullYear(),s.getMonth()+1,1);return(PB().ent||[]).filter(x=>{const d=new Date(x.date);return d>=s&&d<e})};
+  /* τι μπαίνει σε έναν μήνα από τον προηγούμενο */
+  function carryIn(s,depth){
+    if(depth>36)return 0;
+    const p=new Date(s.getFullYear(),s.getMonth()-1,1),k=dec()[ymOf(s)],m=k&&k.m||(PB().carryAuto?"carry":"");
+    if(m!=="carry")return 0;
+    const l=left(p,depth+1);return l>.004?l:0;
+  }
+  function left(s,depth){const E=monthEnt(s);return rnd(pSum(E,"in")-pSum(E,"out")+carryIn(s,depth||0))}
+  function monthStart(){try{const[t,e]=periodRange();if(!t||t.getDate()!==1)return null;if(e){const n=new Date(t.getFullYear(),t.getMonth()+1,1);if(+e!==+n)return null}else{const now=new Date;if(t.getMonth()!==now.getMonth()||t.getFullYear()!==now.getFullYear())return null}return t}catch{return null}}
+  let pendingBank=null;
+
+  const install=()=>{
+    if(typeof vPersonal0!="function")return;
+    const orig=vPersonal0;
+    vPersonal0=function(){
+      let h=orig.apply(this,arguments);
+      try{
+        if(isKoin())return h;
+        const s=monthStart();if(!s)return h;
+        const ym=ymOf(s),p=new Date(s.getFullYear(),s.getMonth()-1,1);
+        if(pendingBank&&pendingBank.ym===ym&&(PB().trf||[]).length>pendingBank.n){dec()[ym]={m:"bank"};pendingBank=null;try{persist()}catch{}}
+        const k=dec()[ym],cin=carryIn(s,0),E=monthEnt(s),c=pSum(E,"in"),o=pSum(E,"out");
+        if(cin>.004){
+          const ncl=`<b class="in">${money0(rnd(c+cin))}</b><small class="cowk">↪️ ${e2(tr("μαζί με {a} από τον προηγούμενο μήνα",{a:money0(cin)}))}</small>`;
+          const line=`<button type="button" class="cyline" data-cyx="undo" style="display:flex;gap:8px;align-items:center;width:100%;margin:8px 0 0;padding:8px 12px;border:1.5px dashed #E7B416;border-radius:12px;background:rgba(245,190,40,.08);font:inherit;font-size:13.5px;color:var(--ink);text-align:left"><span style="flex:1">↪️ ${e2(tr("Μεταφορά από τον προηγούμενο μήνα"))}: <b>+${money0(cin)}</b>${PB().carryAuto?` · <small style="color:var(--muted,#5B6B7B)">${e2(tr("Αυτόματη μεταφορά: ναι"))}</small>`:""}</span><u style="color:#2468B5;font-weight:700">${e2(T("Αλλαγή"))}</u></button>`;
+          {const j=h.indexOf('<div class="twobtn" style="padding:10px 0 0">');if(j>=0)h=h.slice(0,j)+line+h.slice(j)}
+          h=h.replace(/<b class="in">[^<]*<\/b>/,ncl);
+          const b=rnd(c+cin-o);
+          h=h.replace(/(<i class="pdot b"><\/i>[^<]*<\/span>)<b style="color:[^"]*">[^<]*<\/b>/,`$1<b style="color:${b<0?"var(--red)":"#2468B5"}">${money0(b)}</b>`);
+        }
+        const pl=left(p,0),hasPrev=monthEnt(p).length>0||carryIn(p,0)>0;
+        if((k&&k.m==="ask"||!k&&!PB().carryAuto)&&pl>.004&&hasPrev){
+          const card=`<div class="cyx" style="margin:10px 0 0;padding:12px;border:1.5px solid #E7B416;border-radius:14px;background:rgba(245,190,40,.10)">
+            <div style="font-weight:800;font-size:15.5px">↪️ ${e2(tr("{m}: περίσσεψαν {a}",{m:mNom(p),a:money0(pl)}))}</div>
+            <div style="font-size:13.5px;color:var(--muted,#5B6B7B);margin:2px 0 8px">${e2(tr("Τι να γίνει με αυτά τα χρήματα;"))}</div>
+            <div style="display:grid;gap:6px">
+              <button type="button" class="btn softin" data-cyx="carry" style="width:100%">${e2(tr("➡️ Μεταφορά σε αυτόν τον μήνα ως έσοδο"))}</button>
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:6px"><button type="button" class="btn ghost" data-cyx="bank">${e2(tr("🏦 Κατάθεση σε τράπεζα"))}</button><button type="button" class="btn ghost" data-cyx="no">${e2(tr("✕ Τίποτα"))}</button></div>
+            </div>
+            <label class="toggle" style="margin:8px 0 0"><input type="checkbox" data-cyx="auto" ${PB().carryAuto?"checked":""}>${e2(tr("Να μεταφέρεται αυτόματα κάθε μήνα"))}</label>
+            <p class="note" style="margin:4px 2px 0">${e2(tr("Φαίνεται μόνο στον μήνα. Δεν μπαίνει στις αναφορές ούτε στο αρχείο για τον λογιστή, για να μη μετρηθεί δύο φορές."))}</p></div>`;
+          const i=h.indexOf('<div class="twobtn" style="padding:10px 0 0">');
+          h=i>=0?h.slice(0,i)+card+h.slice(i):h;
+        }
+        /* «Καθαρή εικόνα» του τρέχοντος μήνα */
+        try{
+          if(typeof pNetPer!="undefined"&&pNetPer==="m"){
+            const now=new Date,cs=new Date(now.getFullYear(),now.getMonth(),1),cn=carryIn(cs,0);
+            if(cn>.004){
+              const smp=money(1234.5),m=smp.match(/1(\D?)234(\D)5/),gs=m?m[1]:".",ds=m?m[2]:",";
+              const parse=t=>{let x=t.replace(/\s/g,"");if(gs)x=x.split(gs.replace(/\s/,"")||"\u0000").join("");x=x.replace(ds,".").replace(/[^\d.\-−]/g,"").replace("−","-");return+x};
+              h=h.replace(/(<div class="kv tap" data-act="pNetList" data-v="in"[^>]*>[\s\S]*?<\/div>)/,`$1<div class="kv"><span>↪️ ${e2(tr("Μεταφορά από τον προηγούμενο μήνα"))}</span><b class="money">+ ${money(cn)}</b></div>`);
+              h=h.replace(/(<div class="kv pbig"><span>[^<]*<\/span>)<b style="color:[^"]*">([^<]*)<\/b>/,(all,a,v)=>{const n=parse(v);if(isNaN(n))return all;const L=rnd(n+cn);return `${a}<b style="color:${L<0?"var(--red)":"var(--green)"}">${money(L)}</b>`});
+            }
+          }
+        }catch{}
+      }catch(err){}
+      return h;
+    };
+    document.addEventListener("click",ev=>{
+      const t=ev.target.closest&&ev.target.closest("[data-cyx]");if(!t||t.tagName==="INPUT")return;
+      ev.preventDefault();ev.stopPropagation();
+      const s=monthStart();if(!s)return;const ym=ymOf(s),p=new Date(s.getFullYear(),s.getMonth()-1,1),a=t.dataset.cyx;
+      if(a==="carry"||a==="no"){dec()[ym]={m:a};persist();render();return}
+      if(a==="undo"){dec()[ym]={m:"ask"};persist();render();return}
+      if(a==="bank"){
+        if(typeof tbTrfForm!="function")return;
+        if(typeof isPro=="function"&&!isPro()&&typeof proGate=="function"&&!proGate("books"))return;
+        pendingBank={ym,n:(PB().trf||[]).length};
+        const amt=left(p,0);tbTrfForm("dep");
+        setTimeout(()=>{const x=document.getElementById("tt_a"),n=document.getElementById("tt_n");
+          if(x){x.value=String(amt).replace(".",",");x.dispatchEvent(new Event("input",{bubbles:true}))}
+          if(n&&!n.value){n.value=tr("Υπόλοιπο {m}",{m:mLbl(p)});n.dispatchEvent(new Event("input",{bubbles:true}))}},80);
+      }
+    },!0);
+    document.addEventListener("change",ev=>{
+      const t=ev.target.closest&&ev.target.closest('input[data-cyx="auto"]');if(!t)return;
+      PB().carryAuto=!!t.checked;{const s0=monthStart();if(s0&&t.checked){const d=dec(),y=ymOf(s0);if(d[y]&&d[y].m==="ask")d[y]={m:"carry"}}}persist();render();
+    },!0);
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
+})();
