@@ -188,10 +188,15 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
   function monthStart(){try{const[t,e]=periodRange();if(!t||t.getDate()!==1)return null;if(e){const n=new Date(t.getFullYear(),t.getMonth()+1,1);if(+e!==+n)return null}else{const now=new Date;if(t.getMonth()!==now.getMonth()||t.getFullYear()!==now.getFullYear())return null}return t}catch{return null}}
   let pendingBank=null;
 
+  const SEC_NAME="↪️ Μεταφορά μήνα";
+  const SEC_TR={en:"↪️ Month carry-over",bg:"↪️ Прехвърляне на месеца",de:"↪️ Monatsübertrag",es:"↪️ Arrastre del mes",fr:"↪️ Report du mois",it:"↪️ Riporto del mese",ro:"↪️ Report lunar",sq:"↪️ Kalimi i muajit"};
   const install=()=>{
     if(typeof vPersonal0!="function")return;
+    try{if(typeof PSEC_DEF!="undefined"&&!PSEC_DEF.includes("carry"))PSEC_DEF.unshift("carry");if(typeof PSEC_NAME!="undefined")PSEC_NAME.carry=SEC_NAME;if(typeof EN!="undefined")EN[SEC_NAME]=SEC_TR.en}catch{}
+    try{const st=document.createElement("style");st.textContent=".cyx .btn{box-sizing:border-box;min-width:0!important;max-width:100%;width:100%;margin:0!important;white-space:normal;line-height:1.25;padding-left:10px;padding-right:10px}.cyx>div[style*=grid]{grid-template-columns:minmax(0,1fr)!important}.cyx .cyrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:6px}";document.head.appendChild(st)}catch{}
     const orig=vPersonal0;
     vPersonal0=function(){
+      try{if(typeof LANG!="undefined"&&LANG!=="el"&&window.LANGPACK&&LANGPACK[LANG]&&!LANGPACK[LANG][SEC_NAME])LANGPACK[LANG][SEC_NAME]=SEC_TR[LANG]||SEC_TR.en}catch{}
       let h=orig.apply(this,arguments);
       try{
         if(isKoin())return h;
@@ -209,17 +214,17 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
         }
         const pl=left(p,0),hasPrev=monthEnt(p).length>0||carryIn(p,0)>0;
         if((k&&k.m==="ask"||!k&&!PB().carryAuto)&&pl>.004&&hasPrev){
-          const card=`<div class="cyx" style="margin:10px 0 0;padding:12px;border:1.5px solid #E7B416;border-radius:14px;background:rgba(245,190,40,.10)">
+          const card=`<div class="cyx" style="margin:0;padding:12px;box-sizing:border-box;max-width:100%;border:1.5px solid #E7B416;border-radius:14px;background:rgba(245,190,40,.10)">
             <div style="font-weight:800;font-size:15.5px">↪️ ${e2(tr("{m}: περίσσεψαν {a}",{m:mNom(p),a:money0(pl)}))}</div>
             <div style="font-size:13.5px;color:var(--muted,#5B6B7B);margin:2px 0 8px">${e2(tr("Τι να γίνει με αυτά τα χρήματα;"))}</div>
             <div style="display:grid;gap:6px">
               <button type="button" class="btn softin" data-cyx="carry" style="width:100%">${e2(tr("➡️ Μεταφορά σε αυτόν τον μήνα ως έσοδο"))}</button>
-              <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:6px"><button type="button" class="btn ghost" data-cyx="bank">${e2(tr("🏦 Κατάθεση σε τράπεζα"))}</button><button type="button" class="btn ghost" data-cyx="no">${e2(tr("✕ Τίποτα"))}</button></div>
+              <div class="cyrow"><button type="button" class="btn ghost" data-cyx="bank">${e2(tr("🏦 Κατάθεση σε τράπεζα"))}</button><button type="button" class="btn ghost" data-cyx="no">${e2(tr("✕ Τίποτα"))}</button></div>
             </div>
             <label class="toggle" style="margin:8px 0 0"><input type="checkbox" data-cyx="auto" ${PB().carryAuto?"checked":""}>${e2(tr("Να μεταφέρεται αυτόματα κάθε μήνα"))}</label>
             <p class="note" style="margin:4px 2px 0">${e2(tr("Φαίνεται μόνο στον μήνα. Δεν μπαίνει στις αναφορές ούτε στο αρχείο για τον λογιστή, για να μη μετρηθεί δύο φορές."))}</p></div>`;
-          const i=h.indexOf('<div class="twobtn" style="padding:10px 0 0">');
-          h=i>=0?h.slice(0,i)+card+h.slice(i):h;
+          const i=h.indexOf("\u0000S:");
+          h=i>=0?h.slice(0,i)+"\u0000S:carry\u0000"+card+h.slice(i):h;
         }
         /* «Καθαρή εικόνα» του τρέχοντος μήνα */
         try{
