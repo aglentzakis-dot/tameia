@@ -46,7 +46,16 @@
     "Το δαχτυλικό δεν ταιριάζει πια με τα στοιχεία (άλλαξε η κρυπτογράφηση). Άνοιξε με τον κωδικό και ενεργοποίησέ το ξανά.":{en:"The fingerprint no longer matches the data (encryption changed). Open with your password and set it up again.",bg:"Отпечатъкът вече не съвпада (криптирането е сменено). Отвори с паролата и го настрой отново.",de:"Der Fingerabdruck passt nicht mehr (Verschlüsselung geändert). Mit Passwort öffnen und neu einrichten.",es:"La huella ya no coincide (cambió el cifrado). Abre con la contraseña y configúrala de nuevo.",fr:"L'empreinte ne correspond plus (chiffrement modifié). Ouvre avec le mot de passe et reconfigure-la.",it:"L'impronta non corrisponde più (crittografia cambiata). Apri con la password e riconfigurala.",ro:"Amprenta nu mai corespunde (criptarea s-a schimbat). Deschide cu parola și configureaz-o din nou.",sq:"Gjurma nuk përputhet më (enkriptimi ndryshoi). Hap me fjalëkalimin dhe konfiguroje përsëri."},
     "Δεν άνοιξε με δαχτυλικό. Γράψε τον κωδικό.":{en:"Fingerprint didn't open it. Enter your password.",bg:"Не се отвори с отпечатък. Въведи паролата.",de:"Mit Fingerabdruck nicht geöffnet. Passwort eingeben.",es:"No se abrió con la huella. Escribe la contraseña.",fr:"Non ouvert par empreinte. Saisis le mot de passe.",it:"Non aperto con l'impronta. Inserisci la password.",ro:"Nu s-a deschis cu amprenta. Scrie parola.",sq:"Nuk u hap me gjurmë. Shkruaj fjalëkalimin."},
     "Ανοίγει μαζί η {x}.":null,
-    "Το κλειδί πρόσβασης «Ταμεία» μπορεί να μείνει στον Διαχειριστή κωδικών της Google· αν θες, σβήσ' το από εκεί.":{en:"The “Ταμεία” passkey may remain in Google Password Manager; delete it there if you like.",bg:"Ключът за достъп „Ταμεία“ може да остане в Google Password Manager; изтрий го оттам, ако искаш.",de:"Der Passkey „Ταμεία“ kann im Google Passwortmanager bleiben; lösche ihn dort bei Bedarf.",es:"La llave de acceso «Ταμεία» puede quedar en el Gestor de contraseñas de Google; bórrala allí si quieres.",fr:"La clé d'accès « Ταμεία » peut rester dans le Gestionnaire de mots de passe Google ; supprime-la là-bas si tu veux.",it:"La passkey «Ταμεία» può restare in Gestore password di Google; eliminala lì se vuoi.",ro:"Cheia de acces „Ταμεία” poate rămâne în Managerul de parole Google; o poți șterge de acolo.",sq:"Çelësi i hyrjes «Ταμεία» mund të mbetet te Menaxheri i fjalëkalimeve i Google; fshije atje nëse do."}
+    "Το κλειδί πρόσβασης «Ταμεία» μπορεί να μείνει στον Διαχειριστή κωδικών της Google· αν θες, σβήσ' το από εκεί.":{en:"The “Ταμεία” passkey may remain in Google Password Manager; delete it there if you like.",bg:"Ключът за достъп „Ταμεία“ може да остане в Google Password Manager; изтрий го оттам, ако искаш.",de:"Der Passkey „Ταμεία“ kann im Google Passwortmanager bleiben; lösche ihn dort bei Bedarf.",es:"La llave de acceso «Ταμεία» puede quedar en el Gestor de contraseñas de Google; bórrala allí si quieres.",fr:"La clé d'accès « Ταμεία » peut rester dans le Gestionnaire de mots de passe Google ; supprime-la là-bas si tu veux.",it:"La passkey «Ταμεία» può restare in Gestore password di Google; eliminala lì se vuoi.",ro:"Cheia de acces „Ταμεία” poate rămâne în Managerul de parole Google; o poți șterge de acolo.",sq:"Çelësi i hyrjes «Ταμεία» mund të mbetet te Menaxheri i fjalëkalimeve i Google; fshije atje nëse do."},
+    "Βήμα 2 από 2":{en:"Step 2 of 2",bg:"Стъпка 2 от 2",de:"Schritt 2 von 2",es:"Paso 2 de 2",fr:"Étape 2 sur 2",it:"Passo 2 di 2",ro:"Pasul 2 din 2",sq:"Hapi 2 nga 2"},
+    "Ακούμπησε ξανά το δάχτυλο, για να δεθεί η κρυπτογράφηση με το δαχτυλικό.":{en:"Touch the sensor again to link the encryption to your fingerprint.",bg:"Докосни сензора отново, за да се свърже криптирането с отпечатъка.",de:"Berühre den Sensor erneut, um die Verschlüsselung mit dem Fingerabdruck zu verknüpfen.",es:"Toca el sensor de nuevo para vincular el cifrado con tu huella.",fr:"Touche à nouveau le capteur pour lier le chiffrement à ton empreinte.",it:"Tocca di nuovo il sensore per collegare la crittografia all'impronta.",ro:"Atinge din nou senzorul pentru a lega criptarea de amprentă.",sq:"Prek sensorin përsëri për të lidhur enkriptimin me gjurmën."},
+    "👆 Ακούμπησε ξανά":{en:"👆 Touch again",bg:"👆 Докосни отново",de:"👆 Erneut berühren",es:"👆 Tocar de nuevo",fr:"👆 Toucher à nouveau",it:"👆 Tocca di nuovo",ro:"👆 Atinge din nou",sq:"👆 Prek përsëri"},
+    "Εντάξει":{en:"OK",bg:"Добре",de:"OK",es:"Vale",fr:"OK",it:"OK",ro:"OK",sq:"Në rregull"},
+    "✓ Το δαχτυλικό ενεργοποιήθηκε. Την επόμενη φορά που θα ανοίξεις την εφαρμογή, ακούμπησε το δάχτυλο.":{en:"✓ Fingerprint is on. Next time you open the app, just touch the sensor.",bg:"✓ Отпечатъкът е включен. Следващия път просто докосни сензора.",de:"✓ Fingerabdruck aktiv. Beim nächsten Öffnen einfach den Sensor berühren.",es:"✓ Huella activada. La próxima vez que abras la app, toca el sensor.",fr:"✓ Empreinte activée. La prochaine fois, touche simplement le capteur.",it:"✓ Impronta attivata. La prossima volta tocca semplicemente il sensore.",ro:"✓ Amprenta este activă. Data viitoare atinge doar senzorul.",sq:"✓ Gjurma u aktivizua. Herën tjetër thjesht prek sensorin."},
+    "Το κινητό δέχτηκε το δαχτυλικό, αλλά η υπηρεσία που φύλαξε το κλειδί πρόσβασης (π.χ. Bitwarden ή άλλος διαχειριστής κωδικών) δεν έδωσε το μυστικό που χρειάζεται η κρυπτογράφηση. Γι' αυτό η κρυπτογράφηση μένει με κωδικό· τίποτα δεν χάθηκε.":{en:"The phone accepted the fingerprint, but the service that stored the passkey (e.g. Bitwarden or another password manager) did not provide the secret encryption needs. Encryption stays on password; nothing was lost.",bg:"Телефонът прие отпечатъка, но услугата, пазеща ключа за достъп (напр. Bitwarden или друг мениджър на пароли), не даде нужната тайна. Криптирането остава с парола; нищо не е загубено.",de:"Das Handy hat den Fingerabdruck akzeptiert, aber der Dienst, der den Passkey speichert (z. B. Bitwarden oder ein anderer Passwortmanager), lieferte das nötige Geheimnis nicht. Die Verschlüsselung bleibt beim Passwort; nichts ging verloren.",es:"El móvil aceptó la huella, pero el servicio que guardó la llave de acceso (p. ej. Bitwarden u otro gestor de contraseñas) no dio el secreto que necesita el cifrado. El cifrado sigue con contraseña; no se perdió nada.",fr:"Le téléphone a accepté l'empreinte, mais le service qui a gardé la clé d'accès (ex. Bitwarden ou un autre gestionnaire de mots de passe) n'a pas fourni le secret nécessaire. Le chiffrement reste par mot de passe ; rien n'est perdu.",it:"Il telefono ha accettato l'impronta, ma il servizio che ha salvato la passkey (es. Bitwarden o altro gestore di password) non ha fornito il segreto necessario. La crittografia resta con password; nulla è perso.",ro:"Telefonul a acceptat amprenta, dar serviciul care a salvat cheia de acces (ex. Bitwarden sau alt manager de parole) nu a oferit secretul necesar. Criptarea rămâne cu parolă; nu s-a pierdut nimic.",sq:"Telefoni e pranoi gjurmën, por shërbimi që ruajti çelësin e hyrjes (p.sh. Bitwarden ose një menaxher tjetër fjalëkalimesh) nuk dha sekretin që duhet. Enkriptimi mbetet me fjalëkalim; asgjë nuk humbi."},
+    "Λύση: πάτα «Ενεργοποίηση ξανά» και, όταν σε ρωτήσει πού να φυλαχτεί το κλειδί πρόσβασης, διάλεξε «Samsung Pass» ή «Google», όχι Bitwarden.":{en:"Fix: tap “Set up again” and, when asked where to save the passkey, choose “Samsung Pass” or “Google”, not Bitwarden.",bg:"Решение: натисни „Настрой отново“ и когато те попита къде да се запази ключът, избери „Samsung Pass“ или „Google“, не Bitwarden.",de:"Lösung: „Neu einrichten“ tippen und beim Speicherort des Passkeys „Samsung Pass“ oder „Google“ wählen, nicht Bitwarden.",es:"Solución: toca «Configurar de nuevo» y, cuando pregunte dónde guardar la llave, elige «Samsung Pass» o «Google», no Bitwarden.",fr:"Solution : touche « Reconfigurer » et, quand on te demande où enregistrer la clé, choisis « Samsung Pass » ou « Google », pas Bitwarden.",it:"Soluzione: tocca «Configura di nuovo» e, quando chiede dove salvare la passkey, scegli «Samsung Pass» o «Google», non Bitwarden.",ro:"Soluție: apasă „Configurează din nou” și, când te întreabă unde să salveze cheia, alege „Samsung Pass” sau „Google”, nu Bitwarden.",sq:"Zgjidhje: prek «Konfiguro përsëri» dhe, kur të pyesë ku të ruhet çelësi, zgjidh «Samsung Pass» ose «Google», jo Bitwarden."},
+    "Για Προσωπικά / Εταιρεία το δαχτυλικό ενεργοποιήθηκε κανονικά.":{en:"For Personal / Company the fingerprint is on.",bg:"За Лични / Фирма отпечатъкът е включен.",de:"Für Privat / Firma ist der Fingerabdruck aktiv.",es:"Para Personal / Empresa la huella está activa.",fr:"Pour Personnel / Entreprise, l'empreinte est active.",it:"Per Personale / Azienda l'impronta è attiva.",ro:"Pentru Personal / Firmă amprenta este activă.",sq:"Për Personale / Kompani gjurma është aktive."},
+    "Κωδικός ελέγχου":{en:"Check code",bg:"Код за проверка",de:"Prüfcode",es:"Código de control",fr:"Code de contrôle",it:"Codice di controllo",ro:"Cod de verificare",sq:"Kodi i kontrollit"}
   };
   const tr=(k,p)=>{let s=k;try{if(typeof LANG!="undefined"&&LANG!=="el"){const x=TR[k];s=x?(x[LANG]||x.en):T(k)}else if(TR[k]===null)s=T(k)}catch{}if(p)for(const a in p)s=s.split("{"+a+"}").join(p[a]);return s};
   const E=v=>typeof esc=="function"?esc(v):String(v);
@@ -89,6 +98,28 @@
     i.addEventListener("keydown",ev=>{ev.key==="Enter"&&done(i.value||null)});
   })}
 
+
+  /* μήνυμα που μένει μέχρι να πατήσεις «Εντάξει» */
+  function infoBox(title,html){return new Promise(res=>{
+    const w=document.createElement("div");
+    w.style.cssText="position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px";
+    w.innerHTML=`<div style="background:var(--card,#fff);color:var(--ink,#1B2E45);border-radius:18px;max-width:400px;width:100%;max-height:88vh;overflow:auto;padding:18px;box-shadow:0 12px 34px rgba(0,0,0,.35);font-size:15px;line-height:1.45">
+      <div style="font-weight:800;font-size:17px;margin-bottom:8px">${E(title)}</div>${html}
+      <button type="button" class="btn amber" data-fpa="ok" style="width:100%;margin-top:14px">${E(tr("Εντάξει"))}</button></div>`;
+    document.body.appendChild(w);w.querySelector("[data-fpa]").onclick=()=>{w.remove();res()};
+  })}
+  /* βήμα με κουμπί: η κλήση γίνεται ΜΕΣΑ στο πάτημα (φρέσκια ενέργεια χρήστη) */
+  function stepBox(title,text,btn,action){return new Promise(res=>{
+    const w=document.createElement("div");
+    w.style.cssText="position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,30,.55);display:flex;align-items:center;justify-content:center;padding:16px";
+    w.innerHTML=`<div style="background:var(--card,#fff);color:var(--ink,#1B2E45);border-radius:18px;max-width:380px;width:100%;padding:18px;box-shadow:0 12px 34px rgba(0,0,0,.35);text-align:center">
+      <div style="font-size:40px">👆</div><div style="font-weight:800;font-size:17px;margin:4px 0 6px">${E(title)}</div><div class="note" style="margin:0 0 12px">${E(text)}</div>
+      <button type="button" class="btn amber" data-fpa="go" style="width:100%">${E(btn)}</button>
+      <button type="button" class="btn ghost" data-fpa="no" style="width:100%;margin-top:8px">${E(tr("Άκυρο"))}</button></div>`;
+    document.body.appendChild(w);
+    w.querySelector('[data-fpa="go"]').onclick=()=>{w.remove();let pr;try{pr=action()}catch(e){pr=Promise.reject(e)}pr.then(r=>res({r}),e=>res({e}))};
+    w.querySelector('[data-fpa="no"]').onclick=()=>{w.remove();res(null)};
+  })}
   async function fpEnable(after){
     if(!await fpAvail()){toast(tr("Αυτή η συσκευή δεν έχει δαχτυλικό ή κλείδωμα οθόνης που να μπορεί να χρησιμοποιήσει η εφαρμογή."));return}
     const enc=typeof kryfoActive=="function"&&kryfoActive(),books=locksOn();
@@ -117,20 +148,34 @@
         attestation:"none",timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
       if(!cred)throw new Error("none");
       const cfg={v:1,cid:b64(cred.rawId),salt:b64(salt),at:Date.now(),books:ok};
-      let prfNo=!1;
+      let prfNo=!1,why="";
       if(enc){
         const ext=(cred.getClientExtensionResults&&cred.getClientExtensionResults().prf)||{};
         let out=ext.results&&ext.results.first;
-        if(!out&&ext.enabled!==!1){try{out=(await fpAssert(cfg,!0)).out}catch(e){if(e&&e.name==="NotAllowedError")throw e;out=null}}
+        why=ext.enabled===!1?"c0":ext.enabled?"c1":"c-";
+        /* Πολλές υπηρεσίες (π.χ. Samsung Pass) δίνουν το μυστικό μόνο στο ΕΠΟΜΕΝΟ άγγιγμα — το ζητάμε με δικό του κουμπί */
+        for(let t=0;!out&&t<3;t++){
+          const r=await stepBox(tr("Βήμα 2 από 2"),tr("Ακούμπησε ξανά το δάχτυλο, για να δεθεί η κρυπτογράφηση με το δαχτυλικό."),tr("👆 Ακούμπησε ξανά"),()=>fpAssert(cfg,!0));
+          if(!r){why+="|x";break}
+          if(r.r&&r.r.out){out=r.r.out;break}
+          const en=r.e&&(r.e.name&&r.e.name!=="Error"?r.e.name:r.e.message)||"?";why+="|g:"+en;
+          if(en==="noprf")break;
+        }
         if(out){
           const k=await prfKey(out,salt),iv=crypto.getRandomValues(new Uint8Array(12));
           cfg.wk2={iv:b64(iv),d:b64(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,raw))};
         }else prfNo=!0;
       }
-      if(prfNo&&!books.length){toast(tr("Αυτό το κινητό δεν υποστηρίζει ασφαλές ξεκλείδωμα της κρυπτογράφησης με δαχτυλικό. Για την κρυπτογράφηση συνέχισε με τον κωδικό."));return}
-      fpSet(cfg);
-      toast(prfNo?tr("Αυτό το κινητό δεν υποστηρίζει ασφαλές ξεκλείδωμα της κρυπτογράφησης με δαχτυλικό. Για την κρυπτογράφηση συνέχισε με τον κωδικό."):tr("Το δαχτυλικό ενεργοποιήθηκε."));
-    }catch(e){toast(e&&e.name==="NotAllowedError"?tr("Ακυρώθηκε."):tr("Το δαχτυλικό δεν ενεργοποιήθηκε."))}
+      if(!prfNo||books.length)fpSet(cfg);
+      if(prfNo){
+        await infoBox(tr("👆 Δαχτυλικό αποτύπωμα"),`<p style="margin:0 0 8px">⚠ ${E(tr("Το κινητό δέχτηκε το δαχτυλικό, αλλά η υπηρεσία που φύλαξε το κλειδί πρόσβασης (π.χ. Bitwarden ή άλλος διαχειριστής κωδικών) δεν έδωσε το μυστικό που χρειάζεται η κρυπτογράφηση. Γι' αυτό η κρυπτογράφηση μένει με κωδικό· τίποτα δεν χάθηκε."))}</p>
+          <p style="margin:0 0 8px"><b>${E(tr("Λύση: πάτα «Ενεργοποίηση ξανά» και, όταν σε ρωτήσει πού να φυλαχτεί το κλειδί πρόσβασης, διάλεξε «Samsung Pass» ή «Google», όχι Bitwarden."))}</b></p>
+          ${books.length?`<p style="margin:0 0 8px">✓ ${E(tr("Για Προσωπικά / Εταιρεία το δαχτυλικό ενεργοποιήθηκε κανονικά."))}</p>`:""}
+          <p class="note" style="margin:0">${E(tr("Κωδικός ελέγχου"))}: ${E(why)}</p>`);
+        return;
+      }
+      await infoBox(tr("👆 Δαχτυλικό αποτύπωμα"),`<p style="margin:0">${E(tr("✓ Το δαχτυλικό ενεργοποιήθηκε. Την επόμενη φορά που θα ανοίξεις την εφαρμογή, ακούμπησε το δάχτυλο."))}</p>`);
+    }catch(e){if(e&&e.name==="NotAllowedError")toast(tr("Ακυρώθηκε."));else await infoBox(tr("👆 Δαχτυλικό αποτύπωμα"),`<p style="margin:0">${E(tr("Το δαχτυλικό δεν ενεργοποιήθηκε."))}</p><p class="note" style="margin:6px 0 0">${E(tr("Κωδικός ελέγχου"))}: ${E((e&&(e.name+" "+(e.message||"")))||"?")}</p>`)}
     finally{raw&&raw.fill(0);after&&after()}
   }
   function fpDisable(after){
