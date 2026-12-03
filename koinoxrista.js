@@ -378,3 +378,111 @@
     <div class="kwbar"><i style="width:${Math.round(n/a.length*100)}%"></i></div>
     ${a.map((s,l)=>`<button type="button" class="kws ${s.ok?"ok":s===o?"cur":""}" data-act="${s.k}" data-id="${t}"><span class="kwn">${s.ok?"✓":l+1}</span><span class="grow"><b>${esc(s.t)}</b>${s===o?`<small>${esc(s.h)}</small>`:""}</span>${s===o?"<i>›</i>":""}</button>`).join("")}</div>`}document.addEventListener("click",t=>{const e=t.target.closest&&t.target.closest("[data-kwizoff]");if(!e)return;t.stopPropagation();const a=e.dataset.kwizoff,n=kData(a);n.wizOff=1,persist(),render(),undoToast(T("Ο οδηγός κρύφτηκε."),()=>{delete n.wizOff,persist(),render()})},!0),(()=>{const t=document.createElement("style");t.textContent=".kwiz{margin:10px 0;padding:10px 12px;border:2px solid color-mix(in srgb,var(--accent) 60%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--accent) 8%,var(--card))}.kwh{display:flex;align-items:center;justify-content:space-between}.kwx{border:0;background:none;color:var(--muted);font-size:16px;padding:4px 8px}.kwbar{height:6px;border-radius:4px;background:var(--line);margin:6px 0 8px;overflow:hidden}.kwbar i{display:block;height:100%;background:var(--green,#1E7A4C)}.kws{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:7px 2px}.kws .kwn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--line)}.kws.ok{opacity:.6}.kws.ok .kwn{background:var(--green,#1E7A4C);color:#fff}.kws.cur .kwn{background:var(--accent);color:#1B2E45}.kws small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}.kws i{font-style:normal;color:var(--muted);font-size:18px}",document.head.appendChild(t)})();function kAptCardCv(t,e){const a=kData(t),n=a.bld,o=docTheme(),s=900,l=kApt(t,e)||{code:"?"},r=kPayer(l),i=a.issues.filter(g=>(g.rows||[]).some(L=>L.apt===e)).sort((g,L)=>String(g.ym).localeCompare(String(L.ym))||(g.at||0)-(L.at||0)),p=withBook(t,()=>(PB().ent||[]).filter(g=>g.dir==="in"&&g.kind==="kapt"&&!g.del&&norm(g.sub||"")===norm(l.code)).sort((g,L)=>String(g.date).localeCompare(String(L.date)))),c=rnd(i.reduce((g,L)=>g+((L.rows.find(x=>x.apt===e)||{}).amount||0),0)),u=rnd(i.reduce((g,L)=>g+(+((L.paid||{})[e]||{}).amount||0),0)),k=kOwe(t,e),d=g=>g?new Date(g).toLocaleDateString(LOC()):"",b=298+Math.max(1,i.length)*32+70+(p.length?40+p.length*30:0)+90,[f,m]=hiCanvas(s,b);m.fillStyle="#ffffff",m.fillRect(0,0,s,b),kHead2(m,s,n,T("ΚΑΡΤΕΛΑ ΔΙΑΜΕΡΙΣΜΑΤΟΣ"),d(Date.now()));let h=112;kBox(m,24,h,s-48,44,"#F7F9FB"),kDrawTx(m,T("Διαμέρισμα")+" "+l.code+(l.floor?" · "+l.floor:""),40,h+29,{b:1,s:20}),kDrawTx(m,r.name||"—",340,h+29,{b:1,s:17,w:520}),h+=56;const B=(s-48-16)/3;[[T("Χρεώθηκαν"),c,KC.tot],[T("Πλήρωσε"),u,KC.occ],[T("Χρωστάει"),k,k>.004?"#FBE9E7":KC.occ]].forEach(([g,L,x],C)=>{const I=24+C*(B+8);kBox(m,I,h,B,70,x),kDrawTx(m,g,I+B/2,h+26,{b:1,s:14,a:"center",c:o.sub}),kDrawTx(m,money(L),I+B/2,h+56,{b:1,s:22,a:"center",c:C===2&&k>.004?KC.red:o.ink})}),h+=86;const D=[24,330,470,610,740,s-24];return kBox(m,24,h,s-48,34,"#EEF2F6"),[1,2,3,4].forEach(g=>kVLine(m,D[g],h,h+34)),[[T("Μήνας"),0,"left"],[T("Χρέωση"),2,"right"],[T("Πληρωμή"),3,"right"],[T("Ημερομηνία"),4,"right"],[T("Μένει"),5,"right"]].forEach(([g,L,x])=>kDrawTx(m,g,x==="left"?D[0]+12:D[L]-10,h+23,{b:1,s:14,a:x})),h+=34,(i.length?i:[null]).forEach(g=>{if(kBox(m,24,h,s-48,32),[1,2,3,4].forEach(L=>kVLine(m,D[L],h,h+32)),g){const L=g.rows.find(I=>I.apt===e)||{amount:0},x=(g.paid||{})[e],C=kRowOwe(g,e);kDrawTx(m,kIsLbl(g),D[0]+12,h+21,{s:14,w:D[1]-D[0]-20}),kDrawTx(m,money(+L.amount||0),D[2]-10,h+21,{s:14,a:"right"}),kDrawTx(m,x?money(+x.amount||0):"—",D[3]-10,h+21,{s:14,a:"right"}),kDrawTx(m,x?d(x.at):"",D[4]-10,h+21,{s:13,a:"right",c:o.sub}),kDrawTx(m,C>.004?money(C):"✓",D[5]-10,h+21,{b:1,s:14,a:"right",c:C>.004?KC.red:"#1E7A4C"})}else kDrawTx(m,T("Δεν έχει βγει ακόμα έκδοση για αυτό το διαμέρισμα."),D[0]+12,h+21,{s:14,c:o.sub});h+=32}),kBox(m,24,h,s-48,36,KC.tot),kDrawTx(m,T("Σύνολο"),40,h+24,{b:1,s:15}),kDrawTx(m,money(c),D[2]-10,h+24,{b:1,s:15,a:"right"}),kDrawTx(m,money(rnd(i.reduce((g,L)=>g+(+((L.paid||{})[e]||{}).amount||0),0))),D[3]-10,h+24,{b:1,s:15,a:"right"}),kDrawTx(m,money(k),D[5]-10,h+24,{b:1,s:15,a:"right",c:k>.004?KC.red:o.ink}),h+=52,p.length&&(kDrawTx(m,T("Πληρωμές"),24,h+20,{b:1,s:16}),h+=30,p.forEach(g=>{kBox(m,24,h,s-48,30),kDrawTx(m,d(g.date),40,h+20,{s:14}),kDrawTx(m,g.note||"",200,h+20,{s:13,c:o.sub,w:520}),kDrawTx(m,money(+g.amount||0),s-40,h+20,{b:1,s:14,a:"right"}),h+=30}),h+=10),h+=24,kDrawTx(m,T("Ο διαχειριστής"),s-170,h,{s:15,c:o.sub,a:"center"}),n.mgr&&kDrawTx(m,n.mgr,s-170,h+26,{b:1,s:16,a:"center",w:300}),kPayHrsLine(n)&&kDrawTx(m,"🕘 "+kPayHrsLine(n),24,h+26,{s:13,c:o.sub,w:520}),[f,h+50]}async function kAptCardFile(t,e){try{await ensureLogo()}catch{}const a=kApt(t,e)||{code:""},[n,o]=kAptCardCv(t,e);return{pg:kPack([[n,o]],1),name:`kartela-${kFileSafe(a.code)}-${toLocalInput(new Date).slice(0,10)}.pdf`}}async function kAptCardPdf(t,e,a){const n=kApt(t,e)||{code:""},{pg:o,name:s}=await kAptCardFile(t,e);if(a&&navigator.canShare&&navigator.share){const l=kData(t),r=kOwe(t,e),i=[`🏢 ${kBldNm(l.bld)} — ${T("Καρτέλα διαμερίσματος")} ${n.code}`,r>.004?T("Υπόλοιπο προς πληρωμή: {a}",{a:money(r)}):T("Δεν υπάρχει υπόλοιπο. Ευχαριστούμε!")].join(`
 `);try{const p=new File([canvasToPdfBlob(o)],s,{type:"application/pdf"});if(navigator.canShare({files:[p]}))return await kClipMsg(i),await navigator.share({files:[p],text:i,title:T("Καρτέλα διαμερίσματος")+" "+n.code}),!0}catch(p){if(p&&p.name==="AbortError")return!1}}try{fsSave("export",s,canvasToPdfBlob(o),"perm")}catch{}return pdfView(o,s,T("Καρτέλα διαμερίσματος")+" · "+n.code),!0}
+
+/* 1.9.108 — 📊 Ιστορικό χρεώσεων κοινοχρήστων: πίνακας / ανά μήνα / ανά διαμέρισμα */
+(function(){
+  const TR={
+    "📊 Ιστορικό χρεώσεων":{en:"📊 Charges history",bg:"📊 История на таксите",de:"📊 Verlauf der Umlagen",es:"📊 Historial de cargos",fr:"📊 Historique des charges",it:"📊 Storico addebiti",ro:"📊 Istoric taxe",sq:"📊 Historiku i tarifave"},
+    "τι χρέωσες κάθε μήνα":{en:"what you charged each month",bg:"какво е таксувано всеки месец",de:"was du jeden Monat umgelegt hast",es:"lo que cobraste cada mes",fr:"ce que tu as facturé chaque mois",it:"cosa hai addebitato ogni mese",ro:"ce ai taxat în fiecare lună",sq:"çfarë ke ngarkuar çdo muaj"},
+    "Πίνακας":{en:"Table",bg:"Таблица",de:"Tabelle",es:"Tabla",fr:"Tableau",it:"Tabella",ro:"Tabel",sq:"Tabela"},
+    "Ανά μήνα":{en:"By month",bg:"По месеци",de:"Nach Monat",es:"Por mes",fr:"Par mois",it:"Per mese",ro:"Pe luni",sq:"Sipas muajit"},
+    "Ανά διαμέρισμα":{en:"By apartment",bg:"По апартамент",de:"Nach Wohnung",es:"Por piso",fr:"Par appartement",it:"Per appartamento",ro:"Pe apartament",sq:"Sipas apartamentit"},
+    "Όλα":{en:"All",bg:"Всички",de:"Alle",es:"Todo",fr:"Tout",it:"Tutto",ro:"Toate",sq:"Të gjitha"},
+    "Χρέωση":{en:"Charged",bg:"Такса",de:"Umlage",es:"Cargo",fr:"Facturé",it:"Addebito",ro:"Taxat",sq:"Ngarkuar"},
+    "Πλήρωσε":{en:"Paid",bg:"Платено",de:"Bezahlt",es:"Pagado",fr:"Payé",it:"Pagato",ro:"Plătit",sq:"Paguar"},
+    "Μένουν":{en:"Remaining",bg:"Остават",de:"Offen",es:"Pendiente",fr:"Reste",it:"Restano",ro:"Rămân",sq:"Mbeten"},
+    "Σύνολο":{en:"Total",bg:"Общо",de:"Summe",es:"Total",fr:"Total",it:"Totale",ro:"Total",sq:"Gjithsej"},
+    "Μήνας":{en:"Month",bg:"Месец",de:"Monat",es:"Mes",fr:"Mois",it:"Mese",ro:"Luna",sq:"Muaji"},
+    "Διαμ.":{en:"Apt",bg:"Ап.",de:"Whg.",es:"Piso",fr:"Appt",it:"App.",ro:"Ap.",sq:"Ap."},
+    "Κόκκινο: χρωστάει ακόμα · ✓ εξοφλήθηκε · σύρε δεξιά για παλιότερους μήνες.":{en:"Red: still owes · ✓ paid · swipe for older months.",bg:"Червено: още дължи · ✓ платено · плъзни за по-стари месеци.",de:"Rot: noch offen · ✓ bezahlt · wischen für ältere Monate.",es:"Rojo: aún debe · ✓ pagado · desliza para meses anteriores.",fr:"Rouge : doit encore · ✓ payé · fais glisser pour les mois précédents.",it:"Rosso: deve ancora · ✓ pagato · scorri per i mesi precedenti.",ro:"Roșu: mai datorează · ✓ plătit · glisează pentru lunile vechi.",sq:"E kuqe: ende detyrim · ✓ paguar · rrëshqit për muajt e vjetër."},
+    "Δεν έχει γίνει ακόμα έκδοση κοινοχρήστων.":null,
+    "Διάλεξε διαμέρισμα:":{en:"Choose apartment:",bg:"Избери апартамент:",de:"Wohnung wählen:",es:"Elige piso:",fr:"Choisis l'appartement :",it:"Scegli l'appartamento:",ro:"Alege apartamentul:",sq:"Zgjidh apartamentin:"},
+    "Πάτα έναν μήνα για να ανοίξει η έκδοση (αποστολή, εισπράξεις).":{en:"Tap a month to open that issue (send, payments).",bg:"Докосни месец, за да отвориш издаването (изпращане, плащания).",de:"Tippe auf einen Monat, um die Abrechnung zu öffnen (Senden, Zahlungen).",es:"Toca un mes para abrir esa emisión (envío, cobros).",fr:"Touche un mois pour ouvrir l'émission (envoi, encaissements).",it:"Tocca un mese per aprire l'emissione (invio, incassi).",ro:"Atinge o lună ca să deschizi emiterea (trimitere, încasări).",sq:"Prek një muaj për të hapur lëshimin (dërgim, pagesa)."},
+    "Άνοιγμα έκδοσης":{en:"Open issue",bg:"Отвори издаването",de:"Abrechnung öffnen",es:"Abrir emisión",fr:"Ouvrir l'émission",it:"Apri emissione",ro:"Deschide emiterea",sq:"Hap lëshimin"}
+  };
+  const tr=(k,p)=>{let s=k;if(typeof LANG!="undefined"&&LANG!=="el"){const x=TR[k];s=x?(x[LANG]||x.en):T(k)}if(p)for(const a in p)s=s.split("{"+a+"}").join(p[a]);return s};
+  const shortM=ym=>{if(String(ym).startsWith("0000"))return"⏮";const[y,m]=String(ym).split("-");try{return new Date(+y,+m-1,15).toLocaleDateString(LOC(),{month:"short"}).replace(".","")+" "+String(y).slice(2)}catch{return m+"/"+String(y).slice(2)}};
+  const paidOf=(is,a)=>{const p=(is.paid||{})[a];return p?rnd(Math.min(+p.amount||0,(is.rows.find(r=>r.apt===a)||{}).amount||0)):0};
+  const st={mode:"grid",year:"",apt:""};
+
+  function css(){if(document.getElementById("khist-css"))return;const s=document.createElement("style");s.id="khist-css";s.textContent=`
+  .khseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg,#EEF1F4);border-radius:12px;padding:4px;margin:0 0 8px}
+  .khseg button{border:0;background:transparent;border-radius:9px;padding:8px 2px;font:inherit;font-size:13px;line-height:1.2;font-weight:750;color:var(--muted)}
+  .khseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .khchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+  .khchips button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .khchips button.on{background:var(--accent);border-color:var(--accent);color:var(--onaccent,#fff)}
+  .khwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);-webkit-overflow-scrolling:touch}
+  .khtab{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+  .khtab th,.khtab td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:right}
+  .khtab th{font-size:12px;color:var(--muted);font-weight:800;background:var(--card);position:sticky;top:0}
+  .khtab th:first-child,.khtab td:first-child{position:sticky;left:0;background:var(--card);text-align:left;z-index:1;box-shadow:1px 0 0 var(--line)}
+  .khtab td.ow{color:var(--red);font-weight:800}.khtab td.ok{color:var(--green)}
+  .khtab tr.tot td{font-weight:800;border-bottom:0;background:var(--bg,#F4F6F8)}
+  .khtab tr.tot td:first-child{background:var(--bg,#F4F6F8)}
+  .khtab td small{display:block;font-size:11px;color:var(--muted);font-weight:600;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+  .khmon{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 8px;overflow:hidden}
+  .khmon>summary{list-style:none;display:flex;gap:8px;align-items:center;padding:10px 12px;cursor:pointer;font-weight:800}
+  .khmon>summary::-webkit-details-marker{display:none}
+  .khmon>summary span{flex:1;min-width:0}
+  .khmon>summary small{font-weight:700;font-size:12.5px}
+  .khmon .khwrap{border:0;border-top:1px solid var(--line);border-radius:0}`;document.head.appendChild(s)}
+
+  function issuesOf(t){const e=kData(t);return e.issues.slice().sort((a,b)=>String(b.ym).localeCompare(String(a.ym))||kKind(a).localeCompare(kKind(b)))}
+  function years(L){return[...new Set(L.filter(i=>!i.opening).map(i=>String(i.ym).slice(0,4)))].sort().reverse()}
+
+  function body(t){
+    const e=kData(t),A=e.apts.slice(),all=issuesOf(t),Y=years(all);
+    if(!all.length)return`<div class="empty">${esc(T("Δεν έχει γίνει ακόμα έκδοση κοινοχρήστων."))}</div>`;
+    const L=st.year?all.filter(i=>!i.opening&&String(i.ym).startsWith(st.year)):all;
+    let h=`<div class="khseg">${[["grid",tr("Πίνακας")],["month",tr("Ανά μήνα")],["apt",tr("Ανά διαμέρισμα")]].map(([k,l])=>`<button type="button" data-khm="${k}" class="${st.mode===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
+    if(Y.length>1)h+=`<div class="khchips">${[["",tr("Όλα")],...Y.map(y=>[y,y])].map(([k,l])=>`<button type="button" data-khy="${k}" class="${st.year===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
+    const cell=(is,a)=>{const r=is.rows.find(x=>x.apt===a);if(!r)return`<td style="color:var(--muted)">—</td>`;const ow=kRowOwe(is,a);return`<td class="${ow>.004?"ow":"ok"}">${money(r.amount)}${ow>.004?"":" ✓"}</td>`};
+    if(st.mode==="grid"){
+      /* στήλες = μήνες (κάθε έκδοση), γραμμές = διαμερίσματα */
+      h+=`<p class="note" style="margin:0 2px 6px">${esc(tr("Κόκκινο: χρωστάει ακόμα · ✓ εξοφλήθηκε · σύρε δεξιά για παλιότερους μήνες."))}</p>
+      <div class="khwrap"><table class="khtab"><thead><tr><th>${esc(tr("Διαμ."))}</th>${L.map(i=>`<th>${kKind(i)==="heat"?"🔥 ":""}${esc(i.opening?T("Παλιό υπόλοιπο"):shortM(i.ym))}</th>`).join("")}<th>${esc(tr("Σύνολο"))}</th></tr></thead><tbody>`
+      +A.map(a=>{const tot=rnd(L.reduce((s,i)=>s+((i.rows.find(x=>x.apt===a.id)||{}).amount||0),0)),ow=rnd(L.reduce((s,i)=>s+kRowOwe(i,a.id),0));return`<tr><td><b>${esc(a.code)}</b>${kAptName(a)?`<small>${esc(kAptName(a))}</small>`:""}</td>${L.map(i=>cell(i,a.id)).join("")}<td class="${ow>.004?"ow":""}"><b>${money(tot)}</b>${ow>.004?`<small style="color:var(--red)">${esc(tr("Μένουν"))} ${money(ow)}</small>`:""}</td></tr>`}).join("")
+      +`<tr class="tot"><td>${esc(tr("Σύνολο"))}</td>${L.map(i=>`<td>${money(rnd(i.rows.reduce((s,r)=>s+r.amount,0)))}</td>`).join("")}<td>${money(rnd(L.reduce((s,i)=>s+i.rows.reduce((q,r)=>q+r.amount,0),0)))}</td></tr></tbody></table></div>`;
+    }else if(st.mode==="month"){
+      h+=`<p class="note" style="margin:0 2px 6px">${esc(tr("Πάτα έναν μήνα για να ανοίξει η έκδοση (αποστολή, εισπράξεις)."))}</p>`;
+      h+=L.map((is,ix)=>{const tot=rnd(is.rows.reduce((s,r)=>s+r.amount,0)),ow=rnd(is.rows.reduce((s,r)=>s+kRowOwe(is,r.apt),0));
+        return`<details class="khmon" ${ix===0?"open":""}><summary><span>${kKind(is)==="heat"?"🔥 ":""}${esc(kIsLbl(is))}</span><small>${money(tot)}</small>${ow>.004?`<small style="color:var(--red)">· ${esc(tr("Μένουν"))} ${money(ow)}</small>`:`<small style="color:var(--green)">✓</small>`}</summary>
+        <div class="khwrap"><table class="khtab"><thead><tr><th>${esc(tr("Διαμ."))}</th><th>${esc(tr("Χρέωση"))}</th><th>${esc(tr("Πλήρωσε"))}</th><th>${esc(tr("Μένουν"))}</th></tr></thead><tbody>
+        ${is.rows.map(r=>{const a=A.find(x=>x.id===r.apt)||{code:r.code},o=kRowOwe(is,r.apt);return`<tr><td><b>${esc(a.code||r.code||"")}</b>${kAptName(a)?`<small>${esc(kAptName(a))}</small>`:""}</td><td>${money(r.amount)}</td><td class="${paidOf(is,r.apt)>0?"ok":""}">${paidOf(is,r.apt)>0?money(paidOf(is,r.apt)):"—"}</td><td class="${o>.004?"ow":"ok"}">${o>.004?money(o):"✓"}</td></tr>`}).join("")}
+        <tr class="tot"><td>${esc(tr("Σύνολο"))}</td><td>${money(tot)}</td><td>${money(rnd(tot-ow))}</td><td>${ow>.004?money(ow):"✓"}</td></tr></tbody></table></div>
+        ${+is.extra>0?`<div class="note" style="padding:6px 12px">➕ ${esc(is.extraNote||T("έκτακτο"))} ${money(+is.extra)}</div>`:""}
+        <div style="padding:8px 12px 10px"><button type="button" class="btn ghost small" data-act="kSend" data-id="${t}" data-is="${is.id}">📨 ${esc(tr("Άνοιγμα έκδοσης"))} ›</button></div></details>`}).join("");
+    }else{
+      if(!st.apt||!A.some(a=>a.id===st.apt))st.apt=(A[0]||{}).id||"";
+      h+=`<div class="note" style="margin:0 2px 4px">${esc(tr("Διάλεξε διαμέρισμα:"))}</div><div class="khchips">${A.map(a=>`<button type="button" data-kha="${a.id}" class="${st.apt===a.id?"on":""}">${esc(a.code)}</button>`).join("")}</div>`;
+      const a=A.find(x=>x.id===st.apt);
+      if(a){const M=L.filter(i=>i.rows.some(r=>r.apt===a.id));const tot=rnd(M.reduce((s,i)=>s+i.rows.find(r=>r.apt===a.id).amount,0)),ow=rnd(M.reduce((s,i)=>s+kRowOwe(i,a.id),0));
+        h+=`<div style="font-weight:800;margin:2px 2px 6px">🏠 ${esc(a.code)}${kAptName(a)?" · "+esc(kAptName(a)):""}</div>
+        <div class="khwrap"><table class="khtab"><thead><tr><th>${esc(tr("Μήνας"))}</th><th>${esc(tr("Χρέωση"))}</th><th>${esc(tr("Πλήρωσε"))}</th><th>${esc(tr("Μένουν"))}</th></tr></thead><tbody>
+        ${M.map(i=>{const r=i.rows.find(x=>x.apt===a.id),o=kRowOwe(i,a.id),p=paidOf(i,a.id);return`<tr><td>${kKind(i)==="heat"?"🔥 ":""}${esc(i.opening?T("Παλιό υπόλοιπο"):kMonthLbl(i.ym))}</td><td>${money(r.amount)}</td><td class="${p>0?"ok":""}">${p>0?money(p):"—"}</td><td class="${o>.004?"ow":"ok"}">${o>.004?money(o):"✓"}</td></tr>`}).join("")}
+        <tr class="tot"><td>${esc(tr("Σύνολο"))}</td><td>${money(tot)}</td><td>${money(rnd(tot-ow))}</td><td>${ow>.004?money(ow):"✓"}</td></tr></tbody></table></div>`;}
+    }
+    return h;
+  }
+  window.kHistSheet=function(t){
+    css();
+    pendingReopen=()=>kHistSheet(t);
+    openSheet({title:tr("📊 Ιστορικό χρεώσεων"),cancelLabel:T("Κλείσιμο"),body:body(t)});
+    const b=document.getElementById("shBody");if(!b)return;
+    b.onclick=ev=>{const x=ev.target.closest&&ev.target.closest("[data-khm],[data-khy],[data-kha]");if(!x)return;
+      if(x.dataset.khm)st.mode=x.dataset.khm;else if(x.dataset.khy!==void 0)st.year=x.dataset.khy;else st.apt=x.dataset.kha;
+      const sc=b.scrollTop;b.innerHTML=body(t);b.scrollTop=sc};
+  };
+  /* είσοδος 1: κουμπί στην κεντρική οθόνη των Κοινοχρήστων */
+  if(typeof koinPanelHTML=="function"){
+    const o=koinPanelHTML;
+    koinPanelHTML=function(t){let h=o.apply(this,arguments);try{const e=kData(t);if(e.issues&&e.issues.length){const m=h.match(/<button type="button" data-act="kIssues"[\s\S]*?<\/button>/);if(m)h=h.replace(m[0],`<button type="button" class="khbtn" data-khist="${t}" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;padding:9px 12px"><span style="flex:1">${esc(tr("📊 Ιστορικό χρεώσεων"))} <small style="display:inline">· ${esc(tr("τι χρέωσες κάθε μήνα"))}</small></span><span style="color:var(--muted)">›</span></button>`+m[0])}}catch{}return h};
+  }
+  /* είσοδος 2: πάνω στη λίστα «Εκδόσεις και εισπράξεις» */
+  if(typeof kIssuesSheet=="function"){
+    const o=kIssuesSheet;
+    kIssuesSheet=function(t){const r=o.apply(this,arguments);try{const b=document.getElementById("shBody");if(b&&kData(t).issues.length){const d=document.createElement("button");d.type="button";d.className="btn ghost wide";d.style.cssText="width:100%;margin:0 0 10px;border:1.5px solid var(--line)";d.dataset.khist=t;d.textContent=tr("📊 Ιστορικό χρεώσεων")+" ›";b.insertBefore(d,b.firstChild)}}catch{}return r};
+  }
+  document.addEventListener("click",ev=>{const x=ev.target.closest&&ev.target.closest("[data-khist]");if(!x)return;ev.preventDefault();ev.stopPropagation();kHistSheet(x.dataset.khist)},!0);
+})();
