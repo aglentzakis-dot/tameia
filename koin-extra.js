@@ -96,6 +96,23 @@
     "Ψήφισαν {n} από {m} διαμερίσματα · {p} από {q} ‰":L8("{n} of {m} apartments voted · {p} of {q} ‰","Гласуваха {n} от {m} апартамента · {p} от {q} ‰","{n} von {m} Wohnungen haben abgestimmt · {p} von {q} ‰","Votaron {n} de {m} pisos · {p} de {q} ‰","{n} sur {m} appartements ont voté · {p} sur {q} ‰","Hanno votato {n} su {m} appartamenti · {p} su {q} ‰","Au votat {n} din {m} apartamente · {p} din {q} ‰","Votuan {n} nga {m} apartamente · {p} nga {q} ‰"),
     "Καμία ψηφοφορία ακόμα.":L8("No votes yet.","Още няма гласувания.","Noch keine Abstimmungen.","Aún no hay votaciones.","Aucun vote pour l'instant.","Ancora nessuna votazione.","Niciun vot încă.","Asnjë votim ende."),
     "Απάντησε με τον αριθμό της επιλογής σου:":L8("Reply with the number of your choice:","Отговори с номера на избора си:","Antworte mit der Nummer deiner Wahl:","Responde con el número de tu opción:","Réponds avec le numéro de ton choix :","Rispondi con il numero della tua scelta:","Răspunde cu numărul opțiunii:","Përgjigju me numrin e zgjedhjes:"),
+    "Απαιτούμενη πλειοψηφία":L8("Required majority","Необходимо мнозинство","Erforderliche Mehrheit","Mayoría requerida","Majorité requise","Maggioranza richiesta","Majoritate necesară","Shumica e kërkuar"),
+    "Απόλυτη: πάνω από το 50% όλων των χιλιοστών":L8("Absolute: over 50% of all shares","Абсолютно: над 50% от всички дялове","Absolut: über 50% aller Anteile","Absoluta: más del 50% de todas las cuotas","Absolue : plus de 50 % de tous les tantièmes","Assoluta: oltre il 50% di tutti i millesimi","Absolută: peste 50% din toate cotele","Absolute: mbi 50% të të gjitha kuotave"),
+    "Απλή: πάνω από το 50% των χιλιοστών όσων ψήφισαν":L8("Simple: over 50% of the shares of those who voted","Обикновено: над 50% от дяловете на гласувалите","Einfach: über 50% der Anteile der Abstimmenden","Simple: más del 50% de las cuotas de los votantes","Simple : plus de 50 % des tantièmes des votants","Semplice: oltre il 50% dei millesimi dei votanti","Simplă: peste 50% din cotele celor care au votat","E thjeshtë: mbi 50% të kuotave të votuesve"),
+    "2/3 όλων των χιλιοστών":L8("2/3 of all shares","2/3 от всички дялове","2/3 aller Anteile","2/3 de todas las cuotas","2/3 de tous les tantièmes","2/3 di tutti i millesimi","2/3 din toate cotele","2/3 e të gjitha kuotave"),
+    "3/4 όλων των χιλιοστών":L8("3/4 of all shares","3/4 от всички дялове","3/4 aller Anteile","3/4 de todas las cuotas","3/4 de tous les tantièmes","3/4 di tutti i millesimi","3/4 din toate cotele","3/4 e të gjitha kuotave"),
+    "Ομοφωνία (όλοι)":L8("Unanimity (everyone)","Единодушие (всички)","Einstimmigkeit (alle)","Unanimidad (todos)","Unanimité (tous)","Unanimità (tutti)","Unanimitate (toți)","Unanimitet (të gjithë)"),
+    "Ποια πλειοψηφία χρειάζεται για κάθε θέμα το ορίζουν ο κανονισμός της πολυκατοικίας και ο νόμος. Έλεγξέ τον πριν θεωρήσεις μια απόφαση οριστική.":L8("Which majority each matter needs is set by the building rules and the law. Check them before treating a decision as final.","Какво мнозинство е нужно определят правилникът и законът. Провери ги, преди да приемеш решението за окончателно.","Welche Mehrheit nötig ist, bestimmen Hausordnung und Gesetz. Prüfe sie, bevor du einen Beschluss als endgültig ansiehst.","Qué mayoría se necesita lo fijan el reglamento del edificio y la ley. Revísalos antes de dar una decisión por definitiva.","La majorité nécessaire est fixée par le règlement de l'immeuble et la loi. Vérifie-les avant de considérer une décision comme définitive.","La maggioranza necessaria è stabilita dal regolamento e dalla legge. Verificali prima di considerare definitiva una decisione.","Majoritatea necesară o stabilesc regulamentul clădirii și legea. Verifică-le înainte să consideri decizia definitivă.","Shumicën që duhet e përcaktojnë rregullorja e ndërtesës dhe ligji. Kontrolloji para se ta konsiderosh vendimin përfundimtar."),
+    "✓ ΑΠΟΦΑΣΙΣΤΗΚΕ: «{o}»":L8("✓ DECIDED: “{o}”","✓ РЕШЕНО: „{o}“","✓ BESCHLOSSEN: „{o}“","✓ APROBADO: «{o}»","✓ DÉCIDÉ : « {o} »","✓ DELIBERATO: «{o}»","✓ S-A HOTĂRÂT: „{o}”","✓ U VENDOS: «{o}»"),
+    "✕ ΔΕΝ ΣΧΗΜΑΤΙΣΤΗΚΕ ΑΠΟΦΑΣΗ":L8("✕ NO DECISION REACHED","✕ НЯМА РЕШЕНИЕ","✕ KEIN BESCHLUSS","✕ NO HAY DECISIÓN","✕ AUCUNE DÉCISION","✕ NESSUNA DECISIONE","✕ NU S-A LUAT O DECIZIE","✕ NUK U MOR VENDIM"),
+    "⏳ Μέχρι στιγμής: «{o}» προηγείται":L8("⏳ So far: “{o}” is ahead","⏳ Засега: „{o}“ води","⏳ Bisher: „{o}“ vorne","⏳ Por ahora: «{o}» va delante","⏳ Pour l'instant : « {o} » en tête","⏳ Finora: «{o}» in testa","⏳ Până acum: „{o}” conduce","⏳ Deri tani: «{o}» prin"),
+    "⏳ Δεν υπάρχει ακόμα απόφαση":L8("⏳ No decision yet","⏳ Още няма решение","⏳ Noch kein Beschluss","⏳ Aún no hay decisión","⏳ Pas encore de décision","⏳ Ancora nessuna decisione","⏳ Încă nicio decizie","⏳ Ende pa vendim"),
+    "{w} ‰ από {t} ‰ ({p}%) · χρειάζονται {r}":L8("{w} ‰ of {t} ‰ ({p}%) · needed {r}","{w} ‰ от {t} ‰ ({p}%) · нужни {r}","{w} ‰ von {t} ‰ ({p}%) · nötig {r}","{w} ‰ de {t} ‰ ({p}%) · se necesitan {r}","{w} ‰ sur {t} ‰ ({p} %) · requis {r}","{w} ‰ su {t} ‰ ({p}%) · servono {r}","{w} ‰ din {t} ‰ ({p}%) · necesar {r}","{w} ‰ nga {t} ‰ ({p}%) · duhen {r}"),
+    "πάνω από {x} ‰":L8("over {x} ‰","над {x} ‰","über {x} ‰","más de {x} ‰","plus de {x} ‰","oltre {x} ‰","peste {x} ‰","mbi {x} ‰"),
+    "τουλάχιστον {x} ‰":L8("at least {x} ‰","поне {x} ‰","mindestens {x} ‰","al menos {x} ‰","au moins {x} ‰","almeno {x} ‰","cel puțin {x} ‰","të paktën {x} ‰"),
+    "ισοψηφία":L8("tie","равенство","Stimmengleichheit","empate","égalité","parità","egalitate","barazim"),
+    "📨 Στείλε το αποτέλεσμα":L8("📨 Send the result","📨 Изпрати резултата","📨 Ergebnis senden","📨 Enviar el resultado","📨 Envoyer le résultat","📨 Invia il risultato","📨 Trimite rezultatul","📨 Dërgo rezultatin"),
+    "Αποτέλεσμα ψηφοφορίας":L8("Vote result","Резултат от гласуването","Abstimmungsergebnis","Resultado de la votación","Résultat du vote","Risultato della votazione","Rezultatul votului","Rezultati i votimit"),
     /* αιτήματα */
     "＋ Νέο αίτημα":L8("＋ New request","＋ Нова заявка","＋ Neues Anliegen","＋ Nueva incidencia","＋ Nouvelle demande","＋ Nuova richiesta","＋ Solicitare nouă","＋ Kërkesë e re"),
     "Τι χρειάζεται":L8("What's needed","Какво е нужно","Was ist zu tun","Qué hace falta","Ce qu'il faut","Cosa serve","Ce trebuie","Çfarë duhet"),
@@ -331,36 +348,62 @@
   /* ================= 5) ΨΗΦΟΦΟΡΙΕΣ ================= */
   const pollW=(t,aid)=>{try{return+kShE(D(t).apts,kApt(t,aid)).gen||0}catch{return 0}};
   function pollRes(t,p){const A=realApts(t),totW=rnd(A.reduce((s,a)=>s+pollW(t,a.id),0)),r=p.opts.map(()=>({n:0,w:0}));let vn=0,vw=0;A.forEach(a=>{const v=(p.votes||{})[a.id];if(v==null||!r[v])return;r[v].n++;r[v].w=rnd(r[v].w+pollW(t,a.id));vn++;vw=rnd(vw+pollW(t,a.id))});return{r,vn,vw,n:A.length,totW}}
+  const MAJ=[["abs","Απόλυτη: πάνω από το 50% όλων των χιλιοστών"],["simple","Απλή: πάνω από το 50% των χιλιοστών όσων ψήφισαν"],["t23","2/3 όλων των χιλιοστών"],["t34","3/4 όλων των χιλιοστών"],["unan","Ομοφωνία (όλοι)"]];
+  const isAbst=o=>/^(αποχή|λευκό|abstain|abstention|enthaltung|abstención|astensione|abținere|abstenim|въздържал се)$/i.test(String(o).trim())||String(o).trim()===tr("Αποχή");
+  function pollVerdict(t,p){
+    const s=pollRes(t,p),useW=s.totW>0,val=i=>useW?s.r[i].w:s.r[i].n,TOT=useW?s.totW:s.n,VOT=useW?s.vw:s.vn,maj=p.maj||"abs";
+    const C=p.opts.map((o,i)=>i).filter(i=>!isAbst(p.opts[i]));
+    let best=-1,bv=-1,tie=!1;C.forEach(i=>{const v=val(i);if(v>bv+1e-9){best=i;bv=v;tie=!1}else if(Math.abs(v-bv)<1e-9)tie=!0});
+    const base=maj==="simple"?VOT:TOT,need=maj==="t23"?TOT*2/3:maj==="t34"?TOT*3/4:maj==="unan"?TOT:base/2,strict=maj==="abs"||maj==="simple";
+    const ok=best>=0&&!tie&&bv>0&&(strict?bv>need+1e-9:bv>=need-1e-9);
+    const left=rnd(TOT-VOT),canChange=!p.closed&&left>0;
+    const fmt=x=>useW?kN2(x):String(Math.round(x*100)/100),pct=base>0?Math.round(bv/base*1000)/10:0;
+    const req=(strict?tr("πάνω από {x} ‰",{x:fmt(need)}):tr("τουλάχιστον {x} ‰",{x:fmt(need)})).replace(" ‰",useW?" ‰":"");
+    let head,cls;
+    if(ok&&(!canChange||maj!=="simple")){head=tr("✓ ΑΠΟΦΑΣΙΣΤΗΚΕ: «{o}»",{o:p.opts[best]});cls="ok"}
+    else if(canChange){head=best>=0&&!tie&&bv>0?tr("⏳ Μέχρι στιγμής: «{o}» προηγείται",{o:p.opts[best]}):tr("⏳ Δεν υπάρχει ακόμα απόφαση");cls="wait"}
+    else{head=tr("✕ ΔΕΝ ΣΧΗΜΑΤΙΣΤΗΚΕ ΑΠΟΦΑΣΗ");cls="no"}
+    const det=best>=0?tr("{w} ‰ από {t} ‰ ({p}%) · χρειάζονται {r}",{w:fmt(bv),t:fmt(base),p:String(pct).replace(".",","),r:req}).replace(/ ‰/g,useW?" ‰":"")+(tie?" · "+tr("ισοψηφία"):""):"";
+    return{ok,head,det,cls,maj,majLbl:tr((MAJ.find(m=>m[0]===maj)||MAJ[0])[1])};
+  }
+  const verdictBox=v=>`<div style="margin:0 0 10px;padding:12px 14px;border-radius:14px;border:2px solid ${v.cls==="ok"?"var(--green)":v.cls==="no"?"var(--red)":"#E7B416"};background:${v.cls==="ok"?"color-mix(in srgb,var(--green) 10%,var(--card))":v.cls==="no"?"color-mix(in srgb,var(--red) 8%,var(--card))":"rgba(245,190,40,.12)"}"><div style="font-weight:900;font-size:17px;color:${v.cls==="ok"?"var(--green)":v.cls==="no"?"var(--red)":"var(--ink)"}">${E(v.head)}</div>${v.det?`<div style="font-size:13.5px;margin-top:4px">${E(v.det)}</div>`:""}<div class="note" style="margin:4px 0 0">${E(tr("Απαιτούμενη πλειοψηφία"))}: ${E(v.majLbl)}</div></div>`;
   function pollList(t){
     const L=arr(t,"polls").slice().reverse();
     openSheet({title:tr("🗳 Ψηφοφορίες"),cancelLabel:T("Πίσω"),body:`
-      ${L.length?L.map(p=>{const s=pollRes(t,p);return`<div class="kxrow ${p.closed?"done":""}" data-poll="${p.id}" role="button"><span style="font-size:22px">🗳</span><div class="g"><b>${E(p.q)}</b><small>${E(fmtD(p.at))} · ${E(p.closed?tr("έκλεισε"):tr("ανοιχτή"))} · ${s.vn}/${s.n}${p.dec?" · "+E(p.dec):""}</small></div><span class="note">›</span></div>`}).join(""):`<p class="note" style="margin-top:0">${E(tr("Καμία ψηφοφορία ακόμα."))}</p>`}
+      ${L.length?L.map(p=>{const s=pollRes(t,p);return`<div class="kxrow ${p.closed?"done":""}" data-poll="${p.id}" role="button"><span style="font-size:22px">🗳</span><div class="g"><b>${E(p.q)}</b><small>${E(fmtD(p.at))} · ${E(p.closed?tr("έκλεισε"):tr("ανοιχτή"))} · ${s.vn}/${s.n}</small><small style="font-weight:800;color:${(v=>v.cls==="ok"?"var(--green)":v.cls==="no"?"var(--red)":"var(--muted)")(pollVerdict(t,p))}">${E(pollVerdict(t,p).head)}</small>${p.dec?`<small>${E(p.dec)}</small>`:""}</div><span class="note">›</span></div>`}).join(""):`<p class="note" style="margin-top:0">${E(tr("Καμία ψηφοφορία ακόμα."))}</p>`}
       <button type="button" class="btn amber" data-pollnew="1" style="width:100%;margin-top:6px">${E(tr("＋ Νέα ψηφοφορία"))}</button>`});
     $("#shBody").onclick=ev=>{const n=ev.target.closest("[data-pollnew]");if(n){pollNew(t);return}const p=ev.target.closest("[data-poll]");p&&pollView(t,p.dataset.poll)};
   }
   function pollNew(t){
     openSheet({title:tr("＋ Νέα ψηφοφορία"),cancelLabel:T("Πίσω"),onCancel:()=>pollList(t),saveLabel:T("Αποθήκευση"),body:`
       <label for="pl_q">${E(tr("Ερώτηση"))}</label><textarea id="pl_q" rows="2" maxlength="300" placeholder="${E(tr("π.χ. Βάφουμε την είσοδο με κόστος 1.200 €;"))}"></textarea>
-      <label for="pl_o">${E(tr("Επιλογές (μία σε κάθε γραμμή)"))}</label><textarea id="pl_o" rows="3">${E([T("Ναι"),T("Όχι"),tr("Αποχή")].join("\n"))}</textarea>`,
-      onSave:()=>{const q=val("pl_q").trim(),o=val("pl_o").split("\n").map(s=>s.trim()).filter(Boolean).slice(0,8);if(!q||o.length<2){toast(tr("Ερώτηση")+"?");return!1}const p={id:uid(),q,opts:o,at:today(),votes:{}};arr(t,"polls").push(p);persist();setTimeout(()=>pollView(t,p.id),0);return"replaced"}});
+      <label for="pl_o">${E(tr("Επιλογές (μία σε κάθε γραμμή)"))}</label><textarea id="pl_o" rows="3">${E([T("Ναι"),T("Όχι"),tr("Αποχή")].join("\n"))}</textarea>
+      <label for="pl_m">${E(tr("Απαιτούμενη πλειοψηφία"))}</label><select id="pl_m">${MAJ.map(([k,l])=>`<option value="${k}">${E(tr(l))}</option>`).join("")}</select>
+      <p class="note">⚠ ${E(tr("Ποια πλειοψηφία χρειάζεται για κάθε θέμα το ορίζουν ο κανονισμός της πολυκατοικίας και ο νόμος. Έλεγξέ τον πριν θεωρήσεις μια απόφαση οριστική."))}</p>`,
+      onSave:()=>{const q=val("pl_q").trim(),o=val("pl_o").split("\n").map(s=>s.trim()).filter(Boolean).slice(0,8);if(!q||o.length<2){toast(tr("Ερώτηση")+"?");return!1}const p={id:uid(),q,opts:o,at:today(),votes:{},maj:val("pl_m")||"abs"};arr(t,"polls").push(p);persist();setTimeout(()=>pollView(t,p.id),0);return"replaced"}});
   }
   function pollView(t,id){
     const p=arr(t,"polls").find(x=>x.id===id);if(!p)return pollList(t);
-    const A=realApts(t),s=pollRes(t,p);
+    const A=realApts(t),s=pollRes(t,p),vd=pollVerdict(t,p);
     openSheet({title:"🗳 "+E(p.q),cancelLabel:T("Πίσω"),onCancel:()=>pollList(t),body:`
-      <div class="kxh" style="margin-top:0">${E(tr("Αποτέλεσμα"))}</div>
+      ${verdictBox(vd)}
+      ${p.closed?"":`<label for="pv_m" style="margin-top:0">${E(tr("Απαιτούμενη πλειοψηφία"))}</label><select id="pv_m">${MAJ.map(([k,l])=>`<option value="${k}" ${(p.maj||"abs")===k?"selected":""}>${E(tr(l))}</option>`).join("")}</select>`}
+      <div class="kxh">${E(tr("Αποτέλεσμα"))}</div>
       <div class="kxcard">${p.opts.map((o,i)=>`<div style="padding:6px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${E(o)}</b><span>${s.r[i].n} ${E(tr("ψήφοι"))} · ${kN2(s.r[i].w)} ‰</span></div><div class="kxbar"><i style="width:${s.totW>0?Math.round(s.r[i].w/s.totW*100):(s.n?Math.round(s.r[i].n/s.n*100):0)}%"></i></div></div>`).join("")}
         <p class="note" style="margin:2px 0 6px">${E(tr("Ψήφισαν {n} από {m} διαμερίσματα · {p} από {q} ‰",{n:s.vn,m:s.n,p:kN2(s.vw),q:kN2(s.totW)}))}</p>${p.dec?`<p style="margin:0 0 6px"><b>${E(tr("Απόφαση"))}:</b> ${E(p.dec)}</p>`:""}</div>
       <div class="kxh">${E(tr("Ψήφοι ανά διαμέρισμα"))}</div>
       ${A.map(a=>`<div class="kxvote"><span title="${E(kAptName(a))}">${E(a.code)}</span><div class="kxchips">${p.opts.map((o,i)=>`<button type="button" ${p.closed?"disabled":""} data-pv="${a.id}|${i}" class="${(p.votes||{})[a.id]===i?"on":""}">${E(o)}</button>`).join("")}</div></div>`).join("")}
       <div style="display:grid;gap:8px;margin-top:12px">
+        <button type="button" class="btn ghost" data-pres="1" style="border:1.5px solid var(--line)">${E(tr("📨 Στείλε το αποτέλεσμα"))}</button>
         ${p.closed?"":`<button type="button" class="btn ghost" data-psend="1" style="border:1.5px solid var(--line)">${E(tr("📨 Στείλε την ερώτηση"))}</button><button type="button" class="btn ghost" data-pclose="1" style="border:1.5px solid var(--line)">${E(tr("🔒 Κλείσιμο με απόφαση"))}</button>`}
         <button type="button" class="btn amber" data-ppdf="1">${E(tr("📄 Πρακτικό"))}</button>
         <button type="button" class="btn ghost small" data-pdel="1" style="color:var(--red)">🗑 ${E(T("Σβήσιμο"))}</button></div>`});
+    const pm=$("#pv_m");pm&&(pm.onchange=()=>{p.maj=pm.value;persist();const sc=$("#shBody").scrollTop;pollView(t,id);$("#shBody").scrollTop=sc});
     $("#shBody").onclick=async ev=>{
       const v=ev.target.closest("[data-pv]");if(v&&!p.closed){const[aid,i]=v.dataset.pv.split("|");p.votes=p.votes||{};p.votes[aid]===+i?delete p.votes[aid]:p.votes[aid]=+i;persist();const sc=$("#shBody").scrollTop;pollView(t,id);$("#shBody").scrollTop=sc;return}
       if(ev.target.closest("[data-psend]")){const msg=`🏢 ${kBldNm(D(t).bld)} — 🗳 ${p.q}\n\n${tr("Απάντησε με τον αριθμό της επιλογής σου:")}\n${p.opts.map((o,i)=>`${i+1}. ${o}`).join("\n")}`;try{if(navigator.share){await navigator.share({text:msg});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(msg);toast(T("Το μήνυμα αντιγράφηκε· επικόλλησέ το στο Viber, στο WhatsApp ή σε SMS."))}catch{}return}
-      if(ev.target.closest("[data-pclose]")){kAsk({title:tr("🔒 Κλείσιμο με απόφαση"),html:`<label for="kq_dec">${E(tr("Απόφαση"))}</label><textarea id="kq_dec" rows="3"></textarea>`,btns:[["ok","✓ "+T("Αποθήκευση"),"amber"],["no","‹ "+T("Πίσω"),"ghost"]],cb:(b,vals)=>{if(b!=="ok")return;p.closed=1;p.dec=String(vals.kq_dec||"").trim();p.closedAt=today();persist();pollView(t,id)}});return}
+      if(ev.target.closest("[data-pres]")){const v=pollVerdict(t,p),s2=pollRes(t,p);const msg=`🏢 ${kBldNm(D(t).bld)} — 🗳 ${tr("Αποτέλεσμα ψηφοφορίας")}\n${p.q}\n\n${v.head}\n${v.det}\n\n${p.opts.map((o,i)=>`${o}: ${s2.r[i].n} ${tr("ψήφοι")} · ${kN2(s2.r[i].w)} ‰`).join("\n")}${p.dec?"\n\n"+tr("Απόφαση")+": "+p.dec:""}`;try{if(navigator.share){await navigator.share({text:msg});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(msg);toast(T("Το μήνυμα αντιγράφηκε· επικόλλησέ το στο Viber, στο WhatsApp ή σε SMS."))}catch{}return}
+      if(ev.target.closest("[data-pclose]")){const v0=pollVerdict(t,Object.assign({},p,{closed:1}));kAsk({title:tr("🔒 Κλείσιμο με απόφαση"),html:`${verdictBox(v0)}<label for="kq_dec">${E(tr("Απόφαση"))}</label><textarea id="kq_dec" rows="3">${E(v0.ok?v0.head.replace(/^✓\s*/,""):"")}</textarea>`,btns:[["ok","✓ "+T("Αποθήκευση"),"amber"],["no","‹ "+T("Πίσω"),"ghost"]],cb:(b,vals)=>{if(b!=="ok")return;p.closed=1;p.dec=String(vals.kq_dec||"").trim();p.closedAt=today();persist();pollView(t,id)}});return}
       if(ev.target.closest("[data-ppdf]")){pollPdf(t,p);return}
       if(ev.target.closest("[data-pdel]")){const L=arr(t,"polls"),i=L.indexOf(p);L.splice(i,1);persist();pollList(t);undoToast("🗑",()=>{L.splice(i,0,p);persist();pollList(t)})}
     };
@@ -368,6 +411,9 @@
   function pollPdf(t,p){
     const s=pollRes(t,p),A=realApts(t),rows=[],c3=[452,200,200];
     rows.push(R.text(tr("Ερώτηση")+": "+p.q,{s:18,b:1}));rows.push(R.text(T("Ημερομηνία")+": "+fmtD(p.at)+(p.closedAt?" – "+fmtD(p.closedAt):""),{s:14,c:docTheme().sub}));
+    const vd=pollVerdict(t,p),col=vd.cls==="ok"?"#1E7B4F":vd.cls==="no"?KC.red:"#9A6B00",bg=vd.cls==="ok"?"#E6F4EC":vd.cls==="no"?"#FBE9E7":"#FFF6DA";
+    rows.push(R.gap(6));
+    rows.push({h:104,draw(c,y){kBox(c,24,y,852,94,bg,col);c.save();c.strokeStyle=col;c.lineWidth=3;c.strokeRect(25.5,y+1.5,849,91);c.restore();kDrawTx(c,vd.head,450,y+36,{b:1,s:24,a:"center",c:col,w:820});vd.det&&kDrawTx(c,vd.det,450,y+62,{s:15,a:"center",w:820});kDrawTx(c,tr("Απαιτούμενη πλειοψηφία")+": "+vd.majLbl,450,y+84,{s:13,a:"center",c:docTheme().sub,w:820})}});
     rows.push(R.title(tr("Αποτέλεσμα")));rows.push(R.row(c3,["",tr("ψήφοι"),"‰"],{head:1}));
     p.opts.forEach((o,i)=>rows.push(R.row(c3,[o,String(s.r[i].n),kN2(s.r[i].w)],{b:1})));
     rows.push(R.text(tr("Ψήφισαν {n} από {m} διαμερίσματα · {p} από {q} ‰",{n:s.vn,m:s.n,p:kN2(s.vw),q:kN2(s.totW)}),{s:14,c:docTheme().sub}));
