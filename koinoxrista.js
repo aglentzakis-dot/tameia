@@ -409,12 +409,14 @@
     "✓ Υπάρχουν όλα τα έξοδα του προηγούμενου μήνα.":{en:"✓ All of last month's expenses are here.",bg:"✓ Всички разходи от миналия месец са тук.",de:"✓ Alle Ausgaben des Vormonats sind enthalten.",es:"✓ Están todos los gastos del mes anterior.",fr:"✓ Toutes les dépenses du mois précédent sont là.",it:"✓ Ci sono tutte le spese del mese precedente.",ro:"✓ Sunt toate cheltuielile lunii trecute.",sq:"✓ Janë të gjitha shpenzimet e muajit të kaluar."},
     "Σύνολο ανά μήνα":{en:"Total per month",bg:"Общо по месеци",de:"Summe pro Monat",es:"Total por mes",fr:"Total par mois",it:"Totale per mese",ro:"Total pe lună",sq:"Gjithsej për muaj"},
     "Έξοδα × μήνες · τα κίτρινα «—» είναι κενά":{en:"Expenses × months · yellow “—” are gaps",bg:"Разходи × месеци · жълтите „—“ са празнини",de:"Ausgaben × Monate · gelbe „—“ sind Lücken",es:"Gastos × meses · los «—» amarillos son huecos",fr:"Dépenses × mois · les « — » jaunes sont des manques",it:"Spese × mesi · i «—» gialli sono vuoti",ro:"Cheltuieli × luni · „—” galbene sunt lipsuri",sq:"Shpenzime × muaj · «—» të verdha janë boshllëqe"},
+    "Μόνο όσοι χρωστάνε":{en:"Only those who owe",bg:"Само длъжниците",de:"Nur Schuldner",es:"Solo los que deben",fr:"Seulement ceux qui doivent",it:"Solo chi deve",ro:"Doar cei care datorează",sq:"Vetëm ata që kanë detyrim"},
+    "📄 PDF πίνακα":{en:"📄 Table PDF",bg:"📄 PDF на таблицата",de:"📄 Tabelle als PDF",es:"📄 PDF de la tabla",fr:"📄 PDF du tableau",it:"📄 PDF tabella",ro:"📄 PDF tabel",sq:"📄 PDF e tabelës"},
     "Άνοιγμα έκδοσης":{en:"Open issue",bg:"Отвори издаването",de:"Abrechnung öffnen",es:"Abrir emisión",fr:"Ouvrir l'émission",it:"Apri emissione",ro:"Deschide emiterea",sq:"Hap lëshimin"}
   };
   const tr=(k,p)=>{let s=k;if(typeof LANG!="undefined"&&LANG!=="el"){const x=TR[k];s=x?(x[LANG]||x.en):T(k)}if(p)for(const a in p)s=s.split("{"+a+"}").join(p[a]);return s};
   const shortM=ym=>{if(String(ym).startsWith("0000"))return"⏮";const[y,m]=String(ym).split("-");try{return new Date(+y,+m-1,15).toLocaleDateString(LOC(),{month:"short"}).replace(".","")+" "+String(y).slice(2)}catch{return m+"/"+String(y).slice(2)}};
   const paidOf=(is,a)=>{const p=(is.paid||{})[a];return p?rnd(Math.min(+p.amount||0,(is.rows.find(r=>r.apt===a)||{}).amount||0)):0};
-  const st={mode:"grid",year:"",apt:""};
+  const st={mode:"grid",year:"",apt:"",debt:!1};
 
   function css(){if(document.getElementById("khist-css"))return;const s=document.createElement("style");s.id="khist-css";s.textContent=`
   .khseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg,#EEF1F4);border-radius:12px;padding:4px;margin:0 0 8px}
@@ -474,7 +476,10 @@
     if(Y.length>1)h+=`<div class="khchips">${[["",tr("Όλα")],...Y.map(y=>[y,y])].map(([k,l])=>`<button type="button" data-khy="${k}" class="${st.year===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
     const cell=(is,a)=>{const r=is.rows.find(x=>x.apt===a);if(!r)return`<td style="color:var(--muted)">—</td>`;const ow=kRowOwe(is,a);return ow>.004?`<td class="ow khc" data-khpay="${is.id}|${a}" role="button">${money(r.amount)}</td>`:`<td class="ok">${money(r.amount)} ✓</td>`};
     const payBtn=(is,a,o)=>`<button type="button" class="khpay" data-khpay="${is.id}|${a}" aria-label="${esc(tr("Εξόφληση"))}">${money(o)} ›</button>`;
+    if(st.mode!=="apt")h+=`<div class="khchips" style="padding-top:0"><button type="button" data-khdebt="1" class="${st.debt?"on":""}">💶 ${esc(tr("Μόνο όσοι χρωστάνε"))}</button>${st.mode==="grid"?`<button type="button" data-khpdf="1">${esc(tr("📄 PDF πίνακα"))}</button>`:""}</div>`;
+    const Ad=st.debt?A.filter(a=>L.some(i=>kRowOwe(i,a.id)>.004)):A;
     if(st.mode==="grid"){
+      const A=Ad;
       /* στήλες = μήνες (κάθε έκδοση), γραμμές = διαμερίσματα */
       h+=`<p class="note" style="margin:0 2px 6px">${esc(tr("Κόκκινο: χρωστάει ακόμα · ✓ εξοφλήθηκε · σύρε δεξιά για παλιότερους μήνες."))} <b>${esc(tr("Πάτα ένα κόκκινο ποσό για να περάσεις εξόφληση."))}</b></p>
       <div class="khwrap"><table class="khtab"><thead><tr><th>${esc(tr("Διαμ."))}</th>${L.map(i=>`<th>${kKind(i)==="heat"?"🔥 ":""}${esc(i.opening?"⏮ "+tr("Παλιό"):shortM(i.ym))}</th>`).join("")}<th>${esc(tr("Σύνολο"))}</th></tr></thead><tbody>`
@@ -485,7 +490,7 @@
       h+=L.map((is,ix)=>{const tot=rnd(is.rows.reduce((s,r)=>s+r.amount,0)),ow=rnd(is.rows.reduce((s,r)=>s+kRowOwe(is,r.apt),0));
         return`<details class="khmon" ${ix===0?"open":""}><summary><span>${kKind(is)==="heat"?"🔥 ":""}${esc(kIsLbl(is))}</span><small>${money(tot)}</small>${ow>.004?`<small style="color:var(--red)">· ${esc(tr("Μένουν"))} ${money(ow)}</small>`:`<small style="color:var(--green)">✓</small>`}</summary>
         <div class="khwrap"><table class="khtab khfix"><thead><tr><th>${esc(tr("Διαμ."))}</th><th>${esc(tr("Χρέωση"))}</th><th>${esc(tr("Πλήρωσε"))}</th><th>${esc(tr("Μένουν"))}</th></tr></thead><tbody>
-        ${is.rows.filter(r=>+r.amount>0||kRowOwe(is,r.apt)>.004).map(r=>{const a=A.find(x=>x.id===r.apt)||{code:r.code},o=kRowOwe(is,r.apt);return`<tr><td><b>${esc(a.code||r.code||"")}</b>${kAptName(a)?`<small>${esc(kAptName(a))}</small>`:""}</td><td>${money(r.amount)}</td><td class="${paidOf(is,r.apt)>0?"ok":""}">${paidOf(is,r.apt)>0?money(paidOf(is,r.apt)):"—"}</td><td class="${o>.004?"":"ok"}">${o>.004?payBtn(is,r.apt,o):"✓"}</td></tr>`}).join("")}
+        ${is.rows.filter(r=>(+r.amount>0||kRowOwe(is,r.apt)>.004)&&(!st.debt||kRowOwe(is,r.apt)>.004)).map(r=>{const a=A.find(x=>x.id===r.apt)||{code:r.code},o=kRowOwe(is,r.apt);return`<tr><td><b>${esc(a.code||r.code||"")}</b>${kAptName(a)?`<small>${esc(kAptName(a))}</small>`:""}</td><td>${money(r.amount)}</td><td class="${paidOf(is,r.apt)>0?"ok":""}">${paidOf(is,r.apt)>0?money(paidOf(is,r.apt)):"—"}</td><td class="${o>.004?"":"ok"}">${o>.004?payBtn(is,r.apt,o):"✓"}</td></tr>`}).join("")}
         <tr class="tot"><td>${esc(tr("Σύνολο"))}</td><td>${money(tot)}</td><td>${money(rnd(tot-ow))}</td><td>${ow>.004?money(ow):"✓"}</td></tr></tbody></table></div>
         ${+is.extra>0?`<div class="note" style="padding:6px 12px">➕ ${esc(is.extraNote||T("έκτακτο"))} ${money(+is.extra)}</div>`:""}
         <div style="padding:8px 12px 10px"><button type="button" class="btn ghost small" data-act="kSend" data-id="${t}" data-is="${is.id}">📨 ${esc(tr("Άνοιγμα έκδοσης"))} ›</button></div></details>`}).join("");
@@ -498,7 +503,8 @@
         <div class="khwrap"><table class="khtab khfix"><thead><tr><th>${esc(tr("Μήνας"))}</th><th>${esc(tr("Χρέωση"))}</th><th>${esc(tr("Πλήρωσε"))}</th><th>${esc(tr("Μένουν"))}</th></tr></thead><tbody>
         ${M.map(i=>{const r=i.rows.find(x=>x.apt===a.id),o=kRowOwe(i,a.id),p=paidOf(i,a.id);return`<tr><td>${kKind(i)==="heat"?"🔥 ":""}${esc(i.opening?"⏮ "+tr("Παλιό"):(()=>{try{const[y,m]=String(i.ym).split("-");return new Date(+y,+m-1,15).toLocaleDateString(LOC(),{month:"short",year:"numeric"}).replace(".","")}catch{return kMonthLbl(i.ym)}})())}</td><td>${money(r.amount)}</td><td class="${p>0?"ok":""}">${p>0?money(p):"—"}</td><td class="${o>.004?"":"ok"}">${o>.004?payBtn(i,a.id,o):"✓"}</td></tr>`}).join("")}
         <tr class="tot"><td>${esc(tr("Σύνολο"))}</td><td>${money(tot)}</td><td>${money(rnd(tot-ow))}</td><td>${ow>.004?money(ow):"✓"}</td></tr></tbody></table></div>
-        ${ow>.004&&M.filter(i=>kRowOwe(i,a.id)>.004).length>1?`<button type="button" class="btn amber khall" data-khpayall="${a.id}">${esc(tr("💶 Εξόφληση όλων"))} · ${money(ow)}</button>`:""}`;}
+        ${ow>.004&&M.filter(i=>kRowOwe(i,a.id)>.004).length>1?`<button type="button" class="btn amber khall" data-khpayall="${a.id}">${esc(tr("💶 Εξόφληση όλων"))} · ${money(ow)}</button>`:""}
+        ${typeof window.kLeaveSheet=="function"?`<button type="button" class="btn ghost khall" data-kleave="${t}|${a.id}" style="border:1.5px solid var(--line)">🚪 ${esc(LANG==="el"?"Αποχώρηση / βεβαίωση εξόφλησης":({en:"Move-out / payment certificate",bg:"Напускане / удостоверение за плащане",de:"Auszug / Zahlungsbestätigung",es:"Mudanza / certificado de pago",fr:"Départ / attestation de paiement",it:"Trasloco / attestato di pagamento",ro:"Mutare / adeverință de plată",sq:"Largim / vërtetim pagese"})[LANG]||"Move-out / payment certificate")}</button>`:""}`;}
     }
     return h;
   }
@@ -559,6 +565,8 @@
         if(is&&kRowOwe(is,ap)>.004)kPay(t,is,ap,back);
         return;
       }
+      if(ev.target.closest&&ev.target.closest("[data-khdebt]")){st.debt=!st.debt;const sc=b.scrollTop;b.innerHTML=body(t);b.scrollTop=sc;return}
+      if(ev.target.closest&&ev.target.closest("[data-khpdf]")){window.kHistPdf&&window.kHistPdf(t,st.year,st.debt);return}
       const em=ev.target.closest&&ev.target.closest("[data-khem]");
       if(em){if(em.dataset.khem){st.em=em.dataset.khem;const sc=b.scrollTop;b.innerHTML=body(t);b.scrollTop=sc}return}
       const x=ev.target.closest&&ev.target.closest("[data-khm],[data-khy],[data-kha]");if(!x)return;
