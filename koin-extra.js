@@ -113,6 +113,8 @@
     "ισοψηφία":L8("tie","равенство","Stimmengleichheit","empate","égalité","parità","egalitate","barazim"),
     "📨 Στείλε το αποτέλεσμα":L8("📨 Send the result","📨 Изпрати резултата","📨 Ergebnis senden","📨 Enviar el resultado","📨 Envoyer le résultat","📨 Invia il risultato","📨 Trimite rezultatul","📨 Dërgo rezultatin"),
     "Αποτέλεσμα ψηφοφορίας":L8("Vote result","Резултат от гласуването","Abstimmungsergebnis","Resultado de la votación","Résultat du vote","Risultato della votazione","Rezultatul votului","Rezultati i votimit"),
+    "Αναζήτηση διαμερίσματος: Α1, όνομα ή τηλέφωνο":L8("Find apartment: A1, name or phone","Търсене: А1, име или телефон","Wohnung suchen: A1, Name oder Telefon","Buscar piso: A1, nombre o teléfono","Chercher : A1, nom ou téléphone","Cerca appartamento: A1, nome o telefono","Caută: A1, nume sau telefon","Kërko: A1, emër ose telefon"),
+    "Δεν βρέθηκε διαμέρισμα.":L8("No apartment found.","Не е намерен апартамент.","Keine Wohnung gefunden.","No se encontró ningún piso.","Aucun appartement trouvé.","Nessun appartamento trovato.","Niciun apartament găsit.","Nuk u gjet apartament."),
     /* αιτήματα */
     "＋ Νέο αίτημα":L8("＋ New request","＋ Нова заявка","＋ Neues Anliegen","＋ Nueva incidencia","＋ Nouvelle demande","＋ Nuova richiesta","＋ Solicitare nouă","＋ Kërkesë e re"),
     "Τι χρειάζεται":L8("What's needed","Какво е нужно","Was ist zu tun","Qué hace falta","Ce qu'il faut","Cosa serve","Ce trebuie","Çfarë duhet"),
@@ -172,6 +174,14 @@
   .kxvote .kxchips{margin:0;flex-wrap:nowrap;overflow-x:auto}
   .kxbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:3px 0 8px}.kxbar i{display:block;height:100%;background:var(--accent,#F2B632)}
   .kxthumb{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+  .kxsearch{grid-column:1/-1;position:relative}
+  .kxsearch input{width:100%;box-sizing:border-box;margin:0;padding:12px 14px 12px 40px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font:inherit;font-size:16px;color:var(--ink)}
+  .kxsearch::before{content:"🔎";position:absolute;left:13px;top:24px;transform:translateY(-50%);z-index:1;font-size:16px;pointer-events:none}
+  .kxres{margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+  .kxres:empty{display:none}
+  .kgrid .kxsearch .kxres button,.kxres button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:0;margin:0;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-align:left}
+  .kgrid .kxsearch .kxres button:last-child,.kxres button:last-child{border-bottom:0}.kxres button b{flex:0 0 auto}.kxres button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+  .kxres button em{font-style:normal;font-weight:800;font-size:13.5px}
   .kxatt{margin:0 0 10px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:12px;font-size:14px}`;document.head.appendChild(s)})();
 
   /* ---------- PDF: κοινός «κατασκευαστής» σελίδων ---------- */
@@ -484,6 +494,30 @@
     showPdf(mk(t,tr("ΙΣΤΟΡΙΚΟ ΧΡΕΩΣΕΩΝ"),year||fmtD(today()),rows),`istoriko-xreoseon-${year||today()}.pdf`,tr("ΙΣΤΟΡΙΚΟ ΧΡΕΩΣΕΩΝ"));
   };
 
+  /* ================= 🔎 ΑΝΑΖΗΤΗΣΗ ΔΙΑΜΕΡΙΣΜΑΤΟΣ ================= */
+  const LAT={a:"α",b:"β",e:"ε",z:"ζ",h:"η",i:"ι",k:"κ",m:"μ",n:"ν",o:"ο",p:"ρ",t:"τ",x:"χ",y:"υ"};
+  const nq=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ς/g,"σ").replace(/[a-z]/g,c=>LAT[c]||c).replace(/\s+/g," ").trim();
+  function aptFind(t,q){
+    const e=D(t),Q=nq(q),dig=String(q).replace(/\D/g,"");if(!Q)return[];
+    const out=[];
+    e.apts.forEach(a=>{
+      const code=nq(a.code),names=[kAptName(a),a.own&&a.own.name,a.ten&&a.ten.name,(kPayer(a)||{}).name].filter(Boolean).map(nq),phones=[a.own&&a.own.phone,a.ten&&a.ten.phone,(kPayer(a)||{}).phone].filter(Boolean).map(x=>String(x).replace(/\D/g,""));
+      let sc=0;
+      if(code===Q)sc=100;else if(code.replace(/\s/g,"")===Q.replace(/\s/g,""))sc=95;else if(code.startsWith(Q))sc=70;
+      else if(names.some(n=>n.split(" ").some(w=>w.startsWith(Q))))sc=60;else if(names.some(n=>n.includes(Q)))sc=40;
+      else if(dig.length>=3&&phones.some(p=>p.includes(dig)))sc=50;
+      if(sc)out.push({a,sc,park:kOfOk(e.apts,a)});
+    });
+    return out.sort((x,y)=>y.sc-x.sc||(x.park-y.park)||String(x.a.code).localeCompare(String(y.a.code),"el",{numeric:!0})).slice(0,8);
+  }
+  function aptResHTML(t,q){
+    const R0=aptFind(t,q);if(!String(q).trim())return"";
+    if(!R0.length)return`<div style="padding:10px 12px" class="note">${E(tr("Δεν βρέθηκε διαμέρισμα."))}</div>`;
+    return R0.map(({a,park})=>{const o=kOwe(t,a.id);return`<button type="button" data-kxopen="${t}|${a.id}"><b>${park?"🅿️ ":"🏠 "}${E(a.code)}</b><span>${E(kAptName(a)||"")}</span>${o>.004?`<em style="color:var(--red)">${money(o)}</em>`:`<em style="color:var(--green)">✓</em>`}</button>`}).join("");
+  }
+  document.addEventListener("input",ev=>{const i=ev.target.closest&&ev.target.closest("input[data-kxq]");if(!i)return;const r=i.parentNode.querySelector(".kxres");r&&(r.innerHTML=aptResHTML(i.dataset.kxq,i.value))},!0);
+  document.addEventListener("keydown",ev=>{const i=ev.target.closest&&ev.target.closest("input[data-kxq]");if(!i||ev.key!=="Enter")return;ev.preventDefault();const f=aptFind(i.dataset.kxq,i.value)[0];if(f){i.blur();kAptCard(i.dataset.kxq,f.a.id)}},!0);
+
   /* ================= είσοδοι ================= */
   window.kLeaveSheet=leaveSheet;
   function install(){
@@ -497,12 +531,18 @@
         <button type="button" data-kx="due" data-id="${t}"><b>⏰</b>${E(tr("⏰ Λήξεις").replace(/^\S+\s/,""))}${dc?`<span class="kxb ${ov?"":"amb"}">${dc}</span>`:""}</button>
         <button type="button" data-kx="poll" data-id="${t}"><b>🗳</b>${E(tr("🗳 Ψηφοφορίες").replace(/^\S+\s/,""))}</button>
         <button type="button" data-kx="req" data-id="${t}"><b>🛠</b>${E(tr("🛠 Αιτήματα").replace(/^\S+\s/,""))}${ro?`<span class="kxb amb">${ro}</span>`:""}</button></div>`;
+      const srch=D(t).apts.length>1?`<div class="kxsearch"><input type="search" enterkeyhint="search" autocomplete="off" data-kxq="${t}" placeholder="${E(tr("Αναζήτηση διαμερίσματος: Α1, όνομα ή τηλέφωνο"))}" aria-label="${E(tr("Αναζήτηση διαμερίσματος: Α1, όνομα ή τηλέφωνο"))}"><div class="kxres"></div></div>`:"";
       const m=h.match(/<button type="button" data-act="kIssues"/);
       if(m)h=h.replace(m[0],tools+m[0]);
+      /* η αναζήτηση μπαίνει πρώτη μέσα στο πλέγμα, πάνω από την «Έκδοση κοινοχρήστων» */
+      const g=h.indexOf('<div class="kgrid">');
+      if(g>=0&&srch){const k=g+'<div class="kgrid">'.length;h=h.slice(0,k)+srch+h.slice(k)}
     }catch{}return h};
     koinPanelHTML.__kx=1;
   }
   document.addEventListener("click",ev=>{
+    const op=ev.target.closest&&ev.target.closest("[data-kxopen]");
+    if(op){ev.preventDefault();ev.stopPropagation();const[t,aid]=op.dataset.kxopen.split("|");kAptCard(t,aid);return}
     const x=ev.target.closest&&ev.target.closest("[data-kx],[data-kleave]");if(!x)return;
     ev.preventDefault();ev.stopPropagation();
     if(x.dataset.kleave){const[t,aid]=x.dataset.kleave.split("|");leaveSheet(t,aid,()=>kHistSheet(t));return}
