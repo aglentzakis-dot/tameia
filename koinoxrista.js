@@ -402,6 +402,13 @@
     "Εξόφληση":{en:"Pay",bg:"Плащане",de:"Zahlung",es:"Pagar",fr:"Payer",it:"Salda",ro:"Plată",sq:"Pagesë"},
     "💶 Εξόφληση όλων":{en:"💶 Pay all",bg:"💶 Плати всичко",de:"💶 Alles begleichen",es:"💶 Pagar todo",fr:"💶 Tout payer",it:"💶 Salda tutto",ro:"💶 Plătește tot",sq:"💶 Paguaj të gjitha"},
     "Παλιό":{en:"Old",bg:"Старо",de:"Alt",es:"Anterior",fr:"Ancien",it:"Precedente",ro:"Vechi",sq:"E vjetër"},
+    "Έξοδα":{en:"Expenses",bg:"Разходи",de:"Ausgaben",es:"Gastos",fr:"Dépenses",it:"Spese",ro:"Cheltuieli",sq:"Shpenzime"},
+    "Τι χρεώθηκε":{en:"What was charged",bg:"Какво е начислено",de:"Was umgelegt wurde",es:"Qué se cargó",fr:"Ce qui a été facturé",it:"Cosa è stato addebitato",ro:"Ce s-a taxat",sq:"Çfarë u ngarkua"},
+    "Υπήρχαν στον προηγούμενο μήνα ({m}) και τώρα λείπουν:":{en:"Present in {m}, missing now:",bg:"Имаше ги през {m}, сега липсват:",de:"Im {m} vorhanden, jetzt fehlend:",es:"Estaban en {m}, ahora faltan:",fr:"Présents en {m}, absents maintenant :",it:"Presenti a {m}, ora mancano:",ro:"Existau în {m}, acum lipsesc:",sq:"Ishin në {m}, tani mungojnë:"},
+    "Αν δεν έπρεπε να μπουν αυτόν τον μήνα (π.χ. επισκευή μιας φοράς), αγνόησέ το.":{en:"If they shouldn't be in this month (e.g. a one-off repair), ignore this.",bg:"Ако не трябва да са този месец (напр. еднократен ремонт), пренебрегни.",de:"Falls sie diesen Monat nicht hingehören (z. B. einmalige Reparatur), ignorieren.",es:"Si no debían estar este mes (p. ej. una reparación puntual), ignóralo.",fr:"S'ils ne devaient pas figurer ce mois-ci (ex. réparation ponctuelle), ignore.",it:"Se non dovevano esserci questo mese (es. riparazione una tantum), ignora.",ro:"Dacă nu trebuiau să fie luna aceasta (ex. o reparație unică), ignoră.",sq:"Nëse nuk duhej të ishin këtë muaj (p.sh. riparim një herë), injoroje."},
+    "✓ Υπάρχουν όλα τα έξοδα του προηγούμενου μήνα.":{en:"✓ All of last month's expenses are here.",bg:"✓ Всички разходи от миналия месец са тук.",de:"✓ Alle Ausgaben des Vormonats sind enthalten.",es:"✓ Están todos los gastos del mes anterior.",fr:"✓ Toutes les dépenses du mois précédent sont là.",it:"✓ Ci sono tutte le spese del mese precedente.",ro:"✓ Sunt toate cheltuielile lunii trecute.",sq:"✓ Janë të gjitha shpenzimet e muajit të kaluar."},
+    "Σύνολο ανά μήνα":{en:"Total per month",bg:"Общо по месеци",de:"Summe pro Monat",es:"Total por mes",fr:"Total par mois",it:"Totale per mese",ro:"Total pe lună",sq:"Gjithsej për muaj"},
+    "Έξοδα × μήνες · τα κίτρινα «—» είναι κενά":{en:"Expenses × months · yellow “—” are gaps",bg:"Разходи × месеци · жълтите „—“ са празнини",de:"Ausgaben × Monate · gelbe „—“ sind Lücken",es:"Gastos × meses · los «—» amarillos son huecos",fr:"Dépenses × mois · les « — » jaunes sont des manques",it:"Spese × mesi · i «—» gialli sono vuoti",ro:"Cheltuieli × luni · „—” galbene sunt lipsuri",sq:"Shpenzime × muaj · «—» të verdha janë boshllëqe"},
     "Άνοιγμα έκδοσης":{en:"Open issue",bg:"Отвори издаването",de:"Abrechnung öffnen",es:"Abrir emisión",fr:"Ouvrir l'émission",it:"Apri emissione",ro:"Deschide emiterea",sq:"Hap lëshimin"}
   };
   const tr=(k,p)=>{let s=k;if(typeof LANG!="undefined"&&LANG!=="el"){const x=TR[k];s=x?(x[LANG]||x.en):T(k)}if(p)for(const a in p)s=s.split("{"+a+"}").join(p[a]);return s};
@@ -436,7 +443,24 @@
   .khpay{border:1.5px solid color-mix(in srgb,var(--red) 55%,transparent);background:color-mix(in srgb,var(--red) 8%,transparent);color:var(--red);border-radius:999px;padding:4px 6px;font:inherit;font-size:12px;letter-spacing:-.2px;font-weight:800;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .khpay:active{transform:scale(.96)}
   .khtab td.khc{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-  .khall{width:100%;margin:10px 0 0}`;document.head.appendChild(s)}
+  .khall{width:100%;margin:10px 0 0}
+  .khseg.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .khstep{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin:0 0 8px}
+  .khstep button{height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:inherit;font-size:20px;font-weight:800;color:var(--ink)}
+  .khstep button:disabled{opacity:.3}
+  .khstep b{text-align:center;font-size:17px}
+  .khexp{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+  .khexp .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+  .khexp .kv:last-child{border-bottom:0}.khexp .kv.tot{background:var(--bg,#F4F6F8);font-weight:800}
+  .khmiss{margin:8px 0 0;padding:10px 12px;border:2px solid #E7B416;border-radius:12px;background:rgba(245,190,40,.12);font-size:14px}
+  .khok{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green);font-weight:700;font-size:14px}
+  .khbars{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:130px;padding:8px 6px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow-x:auto}
+  .khbar{flex:0 1 46px;min-width:22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;border:0;background:none;padding:0;font:inherit;cursor:pointer}
+  .khbar i{display:block;width:100%;border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--accent,#F2B632) 55%,transparent)}
+  .khbar.on i{background:var(--accent,#F2B632)}
+  .khbar small{font-size:10px;color:var(--muted);margin:3px 0 2px;white-space:nowrap}
+  .khtab td.gap{background:rgba(245,190,40,.18);color:#9A6B00;text-align:center}
+  .khh{font-weight:800;margin:14px 2px 6px}`;document.head.appendChild(s)}
 
   function issuesOf(t){const e=kData(t);return e.issues.slice().sort((a,b)=>String(b.ym).localeCompare(String(a.ym))||kKind(a).localeCompare(kKind(b)))}
   function years(L){return[...new Set(L.filter(i=>!i.opening).map(i=>String(i.ym).slice(0,4)))].sort().reverse()}
@@ -445,7 +469,8 @@
     const e=kData(t),all=issuesOf(t),Y=years(all),A=e.apts.filter(a=>!kOfOk(e.apts,a)&&all.some(i=>(i.rows||[]).some(r=>r.apt===a.id&&+r.amount>0)));/* χωρίς θέσεις/αποθήκες και χωρίς διαμερίσματα που δεν χρεώθηκαν ποτέ */
     if(!all.length)return`<div class="empty">${esc(T("Δεν έχει γίνει ακόμα έκδοση κοινοχρήστων."))}</div>`;
     const L=st.year?all.filter(i=>!i.opening&&String(i.ym).startsWith(st.year)):all;
-    let h=`<div class="khseg">${[["grid",tr("Πίνακας")],["month",tr("Ανά μήνα")],["apt",tr("Ανά διαμέρισμα")]].map(([k,l])=>`<button type="button" data-khm="${k}" class="${st.mode===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
+    let h=`<div class="khseg n4">${[["grid",tr("Πίνακας")],["month",tr("Ανά μήνα")],["apt",tr("Ανά διαμέρισμα")],["exp",tr("Έξοδα")]].map(([k,l])=>`<button type="button" data-khm="${k}" class="${st.mode===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
+    if(st.mode==="exp")return h+expView(t,all);
     if(Y.length>1)h+=`<div class="khchips">${[["",tr("Όλα")],...Y.map(y=>[y,y])].map(([k,l])=>`<button type="button" data-khy="${k}" class="${st.year===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
     const cell=(is,a)=>{const r=is.rows.find(x=>x.apt===a);if(!r)return`<td style="color:var(--muted)">—</td>`;const ow=kRowOwe(is,a);return ow>.004?`<td class="ow khc" data-khpay="${is.id}|${a}" role="button">${money(r.amount)}</td>`:`<td class="ok">${money(r.amount)} ✓</td>`};
     const payBtn=(is,a,o)=>`<button type="button" class="khpay" data-khpay="${is.id}|${a}" aria-label="${esc(tr("Εξόφληση"))}">${money(o)} ›</button>`;
@@ -477,6 +502,44 @@
     }
     return h;
   }
+  /* ---- Έξοδα ανά μήνα: τι χρεώθηκε, τι λείπει σε σχέση με τον προηγούμενο ---- */
+  function expOf(t,ym){
+    const m=new Map();
+    kData(t).issues.filter(i=>!i.opening&&i.ym===ym).forEach(is=>{
+      (is.exp||[]).forEach(f=>{
+        const base=f.k?kBaseK(f.k):"";let nm=f.name||"",em="";
+        if(base&&!base.startsWith("__")){try{withBook(t,()=>{const k=pKind(base);if(k&&k.id===base){nm=T(k.name);em=k.emoji||""}})}catch{}}
+        const key=base||("n:"+nm),o=m.get(key)||{key,name:nm,em,amt:0,heat:kKind(is)==="heat"};
+        o.amt=rnd(o.amt+(+f.amount||0));m.set(key,o)});
+      if(+is.extra>0){const o=m.get("__extra")||{key:"__extra",name:is.extraNote||T("Έκτακτο ποσό / αποθεματικό"),em:"➕",amt:0};o.amt=rnd(o.amt+(+is.extra));m.set("__extra",o)}
+    });
+    return[...m.values()].sort((a,b)=>b.amt-a.amt);
+  }
+  const mLong=ym=>kMonthLbl(ym);
+  function expView(t,all){
+    const Ms=[...new Set(all.filter(i=>!i.opening).map(i=>i.ym))].sort().reverse();
+    if(!Ms.length)return`<div class="empty">${esc(T("Δεν έχει γίνει ακόμα έκδοση κοινοχρήστων."))}</div>`;
+    if(!st.em||!Ms.includes(st.em))st.em=Ms[0];
+    const ix=Ms.indexOf(st.em),cur=expOf(t,st.em),prevYm=Ms[ix+1],prev=prevYm?expOf(t,prevYm):[],tot=rnd(cur.reduce((s,x)=>s+x.amt,0));
+    const miss=prev.filter(p=>p.key!=="__extra"&&!cur.some(c=>c.key===p.key));
+    const isMain=all.find(i=>i.ym===st.em&&kKind(i)==="main")||all.find(i=>i.ym===st.em);
+    let h=`<div class="khstep"><button type="button" data-khem="${Ms[ix+1]||""}" ${ix+1<Ms.length?"":"disabled"} aria-label="‹">‹</button><b>${esc(mLong(st.em))}</b><button type="button" data-khem="${Ms[ix-1]||""}" ${ix>0?"":"disabled"} aria-label="›">›</button></div>
+      <div class="khh" style="margin-top:2px">${esc(tr("Τι χρεώθηκε"))}</div>
+      <div class="khexp">${cur.map(x=>`<div class="kv"><span>${x.heat?"🔥 ":""}${esc((x.em?x.em+" ":"")+x.name)}</span><b>${money(x.amt)}</b></div>`).join("")}<div class="kv tot"><span>${esc(tr("Σύνολο"))}</span><b>${money(tot)}</b></div></div>`;
+    if(prevYm)h+=miss.length?`<div class="khmiss">⚠ <b>${esc(tr("Υπήρχαν στον προηγούμενο μήνα ({m}) και τώρα λείπουν:",{m:mLong(prevYm)}))}</b>${miss.map(x=>`<div style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><span>${esc((x.em?x.em+" ":"")+x.name)}</span><span>${money(x.amt)}</span></div>`).join("")}<div class="note" style="margin-top:6px">${esc(tr("Αν δεν έπρεπε να μπουν αυτόν τον μήνα (π.χ. επισκευή μιας φοράς), αγνόησέ το."))}</div></div>`
+      :`<div class="khok">${esc(tr("✓ Υπάρχουν όλα τα έξοδα του προηγούμενου μήνα."))}</div>`;
+    if(isMain)h+=`<div style="margin-top:10px"><button type="button" class="btn ghost small" data-act="kSend" data-id="${t}" data-is="${isMain.id}">📨 ${esc(tr("Άνοιγμα έκδοσης"))} ›</button></div>`;
+    /* γράφημα: σύνολο ανά μήνα (12 τελευταίοι) */
+    const B=Ms.slice(0,12).reverse().map(ym=>({ym,v:rnd(expOf(t,ym).reduce((s,x)=>s+x.amt,0))})),mx=Math.max(1,...B.map(b=>b.v));
+    h+=`<div class="khh">📈 ${esc(tr("Σύνολο ανά μήνα"))}</div><div class="khbars">${B.map(b=>`<button type="button" class="khbar ${b.ym===st.em?"on":""}" data-khem="${b.ym}" title="${esc(mLong(b.ym))}: ${money(b.v)}"><em style="font-style:normal;font-size:9.5px;color:var(--muted);white-space:nowrap">${Math.round(b.v)}</em><i style="height:${Math.max(3,Math.round(b.v/mx*78))}%"></i><small>${esc(shortM(b.ym))}</small></button>`).join("")}</div>`;
+    /* πίνακας έξοδα × μήνες (6 τελευταίοι) */
+    const C=Ms.slice(0,6),D=C.map(ym=>expOf(t,ym)),keys=new Map();
+    D.forEach(L=>L.forEach(x=>{if(!keys.has(x.key))keys.set(x.key,x)}));
+    h+=`<div class="khh">🗓 ${esc(tr("Έξοδα × μήνες · τα κίτρινα «—» είναι κενά"))}</div><div class="khwrap"><table class="khtab"><thead><tr><th>${esc(tr("Έξοδα"))}</th>${C.map(ym=>`<th style="cursor:pointer;${ym===st.em?"color:var(--ink)":""}" data-khem="${ym}">${esc(shortM(ym))}</th>`).join("")}</tr></thead><tbody>`
+      +[...keys.values()].map(x=>`<tr><td><b style="font-weight:700">${esc((x.em?x.em+" ":"")+x.name)}</b></td>${D.map(L=>{const y=L.find(z=>z.key===x.key);return y?`<td>${money(y.amt)}</td>`:`<td class="gap">—</td>`}).join("")}</tr>`).join("")
+      +`</tbody></table></div>`;
+    return h;
+  }
   window.kHistSheet=function(t){
     css();
     pendingReopen=()=>kHistSheet(t);
@@ -496,6 +559,8 @@
         if(is&&kRowOwe(is,ap)>.004)kPay(t,is,ap,back);
         return;
       }
+      const em=ev.target.closest&&ev.target.closest("[data-khem]");
+      if(em){if(em.dataset.khem){st.em=em.dataset.khem;const sc=b.scrollTop;b.innerHTML=body(t);b.scrollTop=sc}return}
       const x=ev.target.closest&&ev.target.closest("[data-khm],[data-khy],[data-kha]");if(!x)return;
       if(x.dataset.khm)st.mode=x.dataset.khm;else if(x.dataset.khy!==void 0)st.year=x.dataset.khy;else st.apt=x.dataset.kha;
       const sc=b.scrollTop;b.innerHTML=body(t);b.scrollTop=sc};
