@@ -486,3 +486,35 @@
   }
   document.addEventListener("click",ev=>{const x=ev.target.closest&&ev.target.closest("[data-khist]");if(!x)return;ev.preventDefault();ev.stopPropagation();kHistSheet(x.dataset.khist)},!0);
 })();
+
+/* 1.9.109 — «Μοιρασιά» στο ειδοποιητήριο/απόδειξη: σωστός παρονομαστής όταν κάποια διαμερίσματα εξαιρούνται από ένα έξοδο */
+(function(){
+  if(typeof kCatSh!="function")return;
+  const orig=kCatSh;
+  kCatSh=function(t,e,a){
+    try{
+      const n=kData(t).apts;
+      if(!e||!e.types||e.types.size!==1)return null;
+      const o=[...e.types][0],is=e.lines[0]&&e.lines[0].is;
+      if(e.lines.every(i=>i.ex))return{ex:1};
+      if(o==="eq")return{eq:1};
+      if(o==="heat"&&is&&is.hm)return{hm:1};
+      if(!is)return orig.apply(this,arguments);
+      const base=(is.rows||[]).map(r=>kApt(t,r.apt)).filter(Boolean),
+            pf=ap=>is.ex?(is.ex[ap.id]||[]):(ap.ex||[]);
+      /* ποια διαμερίσματα μοιράζονται πραγματικά κάθε γραμμή (όπως στον υπολογισμό των ποσών) */
+      const part=ln=>{
+        const lis=ln.is||is,bs=lis===is?base:(lis.rows||[]).map(r=>kApt(t,r.apt)).filter(Boolean),pp=ap=>lis.ex?(lis.ex[ap.id]||[]):(ap.ex||[]);
+        if(ln.k==="__extra")return kXPart(bs,Array.isArray(lis.extraEx)?lis.extraEx:lis.ex?bs.filter(g=>pp(g).includes("__extra")).map(g=>g.id):void 0);
+        const h=ln.k?kExK(ln.k):"";if(h){const g=bs.filter(L=>!pp(L).includes(h));if(g.length)return g}
+        return bs;
+      };
+      const L=e.lines.filter(i=>!i.ex);if(!L.length)return{ex:1};
+      const sets=L.map(ln=>part(ln).map(x=>x.id).sort().join("|"));
+      if(new Set(sets).size>1)return null; /* διαφορετικές μοιρασιές μέσα στην ίδια γραμμή: δεν γράφουμε λάθος κλάσμα */
+      const P=part(L[0]),r=P.reduce((s,p)=>s+(+kShE(n,p)[o]||0),0),me=+kShE(n,kApt(t,a.id||a)||a)[o]||0;
+      if(r>0)return{tot:Math.round(r*100)/100,apt:me};
+      return{eq:1};
+    }catch(err){return orig.apply(this,arguments)}
+  };
+})();
