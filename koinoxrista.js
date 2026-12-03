@@ -526,7 +526,10 @@
     const Ms=[...new Set(all.filter(i=>!i.opening).map(i=>i.ym))].sort().reverse();
     if(!Ms.length)return`<div class="empty">${esc(T("Δεν έχει γίνει ακόμα έκδοση κοινοχρήστων."))}</div>`;
     if(!st.em||!Ms.includes(st.em))st.em=Ms[0];
-    const ix=Ms.indexOf(st.em),cur=expOf(t,st.em),prevYm=Ms[ix+1],prev=prevYm?expOf(t,prevYm):[],tot=rnd(cur.reduce((s,x)=>s+x.amt,0));
+    /* σειρά: πρώτα όσα μπαίνουν σχεδόν κάθε μήνα (ανελκυστήρας, καθαριότητα…), μετά τα πιο σπάνια */
+    const FQ=new Map(),FA=new Map();Ms.forEach(ym=>expOf(t,ym).forEach(x=>{FQ.set(x.key,(FQ.get(x.key)||0)+1);FA.set(x.key,(FA.get(x.key)||0)+x.amt)}));
+    const ord=L=>L.slice().sort((a,b)=>(a.key==="__extra")-(b.key==="__extra")||(FQ.get(b.key)||0)-(FQ.get(a.key)||0)||(FA.get(b.key)||0)-(FA.get(a.key)||0)||String(a.name).localeCompare(String(b.name)));
+    const ix=Ms.indexOf(st.em),cur=ord(expOf(t,st.em)),prevYm=Ms[ix+1],prev=prevYm?ord(expOf(t,prevYm)):[],tot=rnd(cur.reduce((s,x)=>s+x.amt,0));
     const miss=prev.filter(p=>p.key!=="__extra"&&!cur.some(c=>c.key===p.key));
     const isMain=all.find(i=>i.ym===st.em&&kKind(i)==="main")||all.find(i=>i.ym===st.em);
     let h=`<div class="khstep"><button type="button" data-khem="${Ms[ix+1]||""}" ${ix+1<Ms.length?"":"disabled"} aria-label="‹">‹</button><b>${esc(mLong(st.em))}</b><button type="button" data-khem="${Ms[ix-1]||""}" ${ix>0?"":"disabled"} aria-label="›">›</button></div>
@@ -541,8 +544,9 @@
     /* πίνακας έξοδα × μήνες (6 τελευταίοι) */
     const C=Ms.slice(0,6),D=C.map(ym=>expOf(t,ym)),keys=new Map();
     D.forEach(L=>L.forEach(x=>{if(!keys.has(x.key))keys.set(x.key,x)}));
+    const KV=ord([...keys.values()]);
     h+=`<div class="khh">🗓 ${esc(tr("Έξοδα × μήνες · τα κίτρινα «—» είναι κενά"))}</div><div class="khwrap"><table class="khtab"><thead><tr><th>${esc(tr("Έξοδα"))}</th>${C.map(ym=>`<th style="cursor:pointer;${ym===st.em?"color:var(--ink)":""}" data-khem="${ym}">${esc(shortM(ym))}</th>`).join("")}</tr></thead><tbody>`
-      +[...keys.values()].map(x=>`<tr><td><b style="font-weight:700">${esc((x.em?x.em+" ":"")+x.name)}</b></td>${D.map(L=>{const y=L.find(z=>z.key===x.key);return y?`<td>${money(y.amt)}</td>`:`<td class="gap">—</td>`}).join("")}</tr>`).join("")
+      +KV.map(x=>`<tr><td><b style="font-weight:700">${esc((x.em?x.em+" ":"")+x.name)}</b></td>${D.map(L=>{const y=L.find(z=>z.key===x.key);return y?`<td>${money(y.amt)}</td>`:`<td class="gap">—</td>`}).join("")}</tr>`).join("")
       +`</tbody></table></div>`;
     return h;
   }
