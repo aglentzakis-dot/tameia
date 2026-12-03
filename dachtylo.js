@@ -71,7 +71,7 @@
   async function fpAvail(){try{return!!(window.PublicKeyCredential&&window.crypto&&crypto.subtle&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch{return!1}}
   async function prfKey(out,salt){const k=await crypto.subtle.importKey("raw",out,"HKDF",!1,["deriveKey"]);return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt,info:new TextEncoder().encode("tameia-dachtylo-v1")},k,{name:"AES-GCM",length:256},!1,["encrypt","decrypt"])}
   async function fpAssert(cfg,withPrf){
-    const pk={challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:"public-key",id:ub64(cfg.cid),transports:["internal"]}],userVerification:"required",timeout:60000};
+    const pk={challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:"public-key",id:ub64(cfg.cid),transports:["internal"]}],userVerification:"required",timeout:60000,hints:["client-device"]};
     if(withPrf)pk.extensions={prf:{eval:{first:ub64(cfg.salt)}}};
     const c=await navigator.credentials.get({publicKey:pk});
     if(!c||!c.response)throw new Error("none");
@@ -145,7 +145,7 @@
         challenge:crypto.getRandomValues(new Uint8Array(32)),
         pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
         authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},
-        attestation:"none",timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+        attestation:"none",timeout:60000,hints:["client-device"],extensions:{prf:{eval:{first:salt}}}}});
       if(!cred)throw new Error("none");
       const cfg={v:1,cid:b64(cred.rawId),salt:b64(salt),at:Date.now(),books:ok};
       let prfNo=!1,why="";
