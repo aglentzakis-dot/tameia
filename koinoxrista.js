@@ -463,6 +463,7 @@
   .khbar small{font-size:10px;color:var(--muted);margin:3px 0 2px;white-space:nowrap}
   .khtab td.gap{background:rgba(245,190,40,.18);color:#9A6B00;text-align:center}
   .khh{font-weight:800;margin:14px 2px 6px}
+  .khtab tr.tot td small,.khtab td.ow small,.khtab td.ok small{color:var(--muted);font-weight:600;max-width:none}
   .khtab td.khapt{cursor:pointer}.khtab td.khapt b{color:var(--blue,#2468B5)}
   .khcard{display:flex;align-items:center;gap:8px;width:100%;margin:2px 0 8px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font:inherit;font-size:15px;color:var(--ink);text-align:left}
   .khcard b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.khcard span{color:var(--blue,#2468B5);font-weight:800;font-size:13.5px;white-space:nowrap}`;document.head.appendChild(s)}
@@ -477,7 +478,8 @@
     let h=`<div class="khseg n4">${[["grid",tr("Πίνακας")],["month",tr("Ανά μήνα")],["apt",tr("Ανά διαμέρισμα")],["exp",tr("Έξοδα")]].map(([k,l])=>`<button type="button" data-khm="${k}" class="${st.mode===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
     if(st.mode==="exp")return h+expView(t,all);
     if(Y.length>1)h+=`<div class="khchips">${[["",tr("Όλα")],...Y.map(y=>[y,y])].map(([k,l])=>`<button type="button" data-khy="${k}" class="${st.year===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
-    const cell=(is,a)=>{const r=is.rows.find(x=>x.apt===a);if(!r)return`<td style="color:var(--muted)">—</td>`;const ow=kRowOwe(is,a);return ow>.004?`<td class="ow khc" data-khpay="${is.id}|${a}" role="button">${money(ow)}${ow<r.amount-.004?`<small style="color:var(--muted);font-weight:600">${esc(LANG==="el"?"από":({en:"of",bg:"от",de:"von",es:"de",fr:"sur",it:"su",ro:"din",sq:"nga"})[LANG]||"of")} ${money(r.amount)}</small>`:""}</td>`:`<td class="ok">${money(r.amount)} ✓</td>`};
+    const cell=(is,a)=>{const r=is.rows.find(x=>x.apt===a);if(!r||!(+r.amount>0)&&!(kRowOwe(is,a)>.004))return`<td style="color:var(--muted)">—</td>`;const ow=kRowOwe(is,a);return ow>.004?`<td class="ow khc" data-khpay="${is.id}|${a}" role="button">${money(ow)}${ow<r.amount-.004?`<small style="color:var(--muted);font-weight:600">${esc(LANG==="el"?"από":({en:"of",bg:"от",de:"von",es:"de",fr:"sur",it:"su",ro:"din",sq:"nga"})[LANG]||"of")} ${money(r.amount)}</small>`:""}</td>`:`<td class="ok">${money(r.amount)} ✓</td>`};
+    const OF=LANG==="el"?"από":({en:"of",bg:"от",de:"von",es:"de",fr:"sur",it:"su",ro:"din",sq:"nga"})[LANG]||"of";
     const payBtn=(is,a,o)=>`<button type="button" class="khpay" data-khpay="${is.id}|${a}" aria-label="${esc(tr("Εξόφληση"))}">${money(o)} ›</button>`;
     if(st.mode!=="apt")h+=`<div class="khchips" style="padding-top:0"><button type="button" data-khdebt="1" class="${st.debt?"on":""}">💶 ${esc(tr("Μόνο όσοι χρωστάνε"))}</button>${st.mode==="grid"?`<button type="button" data-khpdf="1">${esc(tr("📄 PDF πίνακα"))}</button>`:""}</div>`;
     const Ad=st.debt?A.filter(a=>L.some(i=>kRowOwe(i,a.id)>.004)):A;
@@ -485,9 +487,12 @@
       const A=Ad;
       /* στήλες = μήνες (κάθε έκδοση), γραμμές = διαμερίσματα */
       h+=`<p class="note" style="margin:0 2px 6px">${esc(tr("Κόκκινο: χρωστάει ακόμα · ✓ εξοφλήθηκε · σύρε δεξιά για παλιότερους μήνες."))} <b>${esc(tr("Πάτα ένα κόκκινο ποσό για να περάσεις εξόφληση."))}</b></p>
-      <div class="khwrap"><table class="khtab"><thead><tr><th>${esc(tr("Διαμ."))}</th>${L.map(i=>`<th>${kKind(i)==="heat"?"🔥 ":""}${esc(i.opening?"⏮ "+tr("Παλιό"):shortM(i.ym))}</th>`).join("")}<th>${esc(tr("Σύνολο"))}</th></tr></thead><tbody>`
-      +A.map(a=>{const tot=rnd(L.reduce((s,i)=>s+((i.rows.find(x=>x.apt===a.id)||{}).amount||0),0)),ow=rnd(L.reduce((s,i)=>s+kRowOwe(i,a.id),0));return`<tr><td class="khapt" data-khapt="${a.id}" role="button"><b>${esc(a.code)} ›</b>${kAptName(a)?`<small>${esc(kAptName(a))}</small>`:""}</td>${L.map(i=>cell(i,a.id)).join("")}<td class="${ow>.004?"ow":""}"><b>${money(tot)}</b>${ow>.004?`<small style="color:var(--red)">${esc(tr("Μένουν"))} ${money(ow)}</small>`:""}</td></tr>`}).join("")
-      +`<tr class="tot"><td>${esc(tr("Σύνολο"))}</td>${L.map(i=>`<td>${money(rnd(i.rows.reduce((s,r)=>s+r.amount,0)))}</td>`).join("")}<td>${money(rnd(L.reduce((s,i)=>s+i.rows.reduce((q,r)=>q+r.amount,0),0)))}</td></tr></tbody></table></div>`;
+      <div class="khwrap"><table class="khtab"><thead><tr><th>${esc(tr("Διαμ."))}</th>${L.map(i=>`<th>${kKind(i)==="heat"?"🔥 ":""}${esc(i.opening?"⏮ "+tr("Παλιό"):shortM(i.ym))}</th>`).join("")}<th>${esc(tr("Μένουν"))}</th></tr></thead><tbody>`
+      /* ό,τι μένει (αλλάζει αμέσως με κάθε είσπραξη)· μικρό από κάτω: πόσα χρεώθηκαν */
+      +A.map(a=>{const tot=rnd(L.reduce((s,i)=>s+((i.rows.find(x=>x.apt===a.id)||{}).amount||0),0)),ow=rnd(L.reduce((s,i)=>s+kRowOwe(i,a.id),0));return`<tr><td class="khapt" data-khapt="${a.id}" role="button"><b>${esc(a.code)} ›</b>${kAptName(a)?`<small>${esc(kAptName(a))}</small>`:""}</td>${L.map(i=>cell(i,a.id)).join("")}<td class="${ow>.004?"ow":"ok"}"><b>${ow>.004?money(ow):"✓"}</b><small>${esc(OF)} ${money(tot)}</small></td></tr>`}).join("")
+      +(()=>{const cm=i=>rnd(A.reduce((s,a)=>s+((i.rows.find(x=>x.apt===a.id)||{}).amount||0),0)),om=i=>rnd(A.reduce((s,a)=>s+kRowOwe(i,a.id),0)),T1=rnd(L.reduce((s,i)=>s+cm(i),0)),O1=rnd(L.reduce((s,i)=>s+om(i),0));
+        return`<tr class="tot"><td>${esc(tr("Μένουν"))}</td>${L.map(i=>{const o=om(i);return`<td class="${o>.004?"ow":"ok"}">${o>.004?money(o):"✓"}<small>${esc(OF)} ${money(cm(i))}</small></td>`}).join("")}<td class="${O1>.004?"ow":"ok"}"><b>${O1>.004?money(O1):"✓"}</b><small>${esc(OF)} ${money(T1)}</small></td></tr>`})()
+      +`</tbody></table></div>`;
     }else if(st.mode==="month"){
       h+=`<p class="note" style="margin:0 2px 6px">${esc(tr("Πάτα έναν μήνα για να ανοίξει η έκδοση (αποστολή, εισπράξεις)."))}</p>`;
       h+=L.map((is,ix)=>{const tot=rnd(is.rows.reduce((s,r)=>s+r.amount,0)),ow=rnd(is.rows.reduce((s,r)=>s+kRowOwe(is,r.apt),0));
