@@ -304,3 +304,35 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
   document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-rcent]");if(!b)return;ev.preventDefault();ev.stopPropagation();const e=(PB().ent||[]).find(x=>x.id===b.dataset.rcent);e&&pEntryForm(e,e.dir)},!0);
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
 })();
+
+/* 1.9.124 — φόρμα κίνησης: ποσό με κόμμα, «Εξόφληση υπολοίπου» μέσα σε είσπραξη κοινοχρήστων, «Αποθήκευση» που δεν μοιάζει κλειδωμένο */
+(function(){
+  try{const s=document.createElement("style");s.textContent=".btn.idle{opacity:.62!important;filter:none!important}";document.head.appendChild(s)}catch{}
+  const TR={"💶 Εξόφληση υπολοίπου {c}: {a}":{en:"💶 Pay remaining balance {c}: {a}",bg:"💶 Плати остатъка {c}: {a}",de:"💶 Restbetrag begleichen {c}: {a}",es:"💶 Pagar saldo pendiente {c}: {a}",fr:"💶 Régler le solde {c} : {a}",it:"💶 Salda il residuo {c}: {a}",ro:"💶 Achită restul {c}: {a}",sq:"💶 Paguaj mbetjen {c}: {a}"},
+    "Αυτή είναι μια πληρωμή που έχει ήδη καταχωρηθεί. Για νέα είσπραξη πάτα το κουμπί παραπάνω.":{en:"This payment is already recorded. For a new payment use the button above.",bg:"Това плащане вече е записано. За ново плащане използвай бутона отгоре.",de:"Diese Zahlung ist bereits erfasst. Für eine neue Zahlung den Knopf oben benutzen.",es:"Este pago ya está registrado. Para un pago nuevo usa el botón de arriba.",fr:"Ce paiement est déjà enregistré. Pour un nouveau paiement, utilise le bouton ci-dessus.",it:"Questo pagamento è già registrato. Per un nuovo pagamento usa il pulsante sopra.",ro:"Această plată este deja înregistrată. Pentru o plată nouă folosește butonul de mai sus.",sq:"Kjo pagesë është regjistruar tashmë. Për pagesë të re përdor butonin sipër."}};
+  const tr=(k,p)=>{let s=k;try{if(typeof LANG!="undefined"&&LANG!=="el"){const x=TR[k];s=x?(x[LANG]||x.en):k}}catch{}if(p)for(const a in p)s=s.split("{"+a+"}").join(p[a]);return s};
+  const install=()=>{
+    if(typeof pEntryForm!="function"||pEntryForm.__p124)return;
+    const o=pEntryForm;
+    pEntryForm=function(e){
+      const r=o.apply(this,arguments);
+      try{
+        const am=document.getElementById("p_amount");
+        if(am&&/^\d+\.\d{1,2}$/.test(am.value))am.value=(+am.value).toFixed(2).replace(".",",");
+        if(e&&e.id&&e.kind==="kapt"&&typeof isXB=="function"&&isXB(pBookId)&&xbRaw(pBookId).tpl==="koin"){
+          const t=pBookId,a=kData(t).apts.find(x=>norm(x.code)===norm(e.sub||""));
+          const ow=a?kOwe(t,a.id):0;
+          if(a&&ow>.004){
+            const b=document.getElementById("shBody"),w=document.createElement("div");
+            w.innerHTML=`<button type="button" class="btn amber" id="p_payrest" style="width:100%;margin:0 0 6px">${esc(tr("💶 Εξόφληση υπολοίπου {c}: {a}",{c:a.code,a:money(ow)}))}</button><p class="note" style="margin:0 2px 12px">${esc(tr("Αυτή είναι μια πληρωμή που έχει ήδη καταχωρηθεί. Για νέα είσπραξη πάτα το κουμπί παραπάνω."))}</p>`;
+            b&&b.insertBefore(w,b.firstChild);
+            document.getElementById("p_payrest").onclick=()=>{const L=kData(t).issues.filter(i=>kRowOwe(i,a.id)>.004).sort((x,y)=>String(x.ym).localeCompare(String(y.ym)));if(!L.length)return;closeSheet();kPay(t,L[0],a.id,()=>kAptCard(t,a.id));setTimeout(()=>{const x=document.getElementById("kq_a");x&&(x.value=String(ow).replace(".",","))},40)};
+          }
+        }
+      }catch{}
+      return r;
+    };
+    pEntryForm.__p124=1;
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
+})();
