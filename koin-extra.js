@@ -529,6 +529,84 @@
     $("#shBody").onclick=ev=>{const b=ev.target.closest("[data-kxent]");if(!b)return;const e=withBook(t,()=>(PB().ent||[]).find(x=>x.id===b.dataset.kxent));if(!e)return;try{pAfterSet(again)}catch{}pEntryForm(e,e.dir,{__back:()=>{try{pAfterSet(null)}catch{}again()}})};
   };
 
+
+  /* ================= ✍️ ΑΠΟΔΕΙΞΕΙΣ ΓΙΑ ΕΙΣΠΡΑΞΗ ΣΤΟ ΧΕΙΡΙ (1.9.128) =================
+     Τυπώνονται από πριν, 3 ανά Α4, πράσινες (τα ειδοποιητήρια είναι κίτρινα, 2 ανά Α4).
+     Αριστερά το στέλεχος που μένει στον διαχειριστή, δεξιά η απόδειξη που παίρνει όποιος πλήρωσε. */
+  ((o)=>{for(const k in o)if(!(k in TR))TR[k]=o[k]})({
+    "Αποδείξεις για είσπραξη στο χέρι (PDF, 3 ανά σελίδα, με στέλεχος)":L8("Receipts to collect by hand (PDF, 3 per page, with stub)","Разписки за събиране на ръка (PDF, 3 на страница, с кочан)","Quittungen zum Kassieren von Hand (PDF, 3 pro Seite, mit Abschnitt)","Recibos para cobrar a mano (PDF, 3 por página, con matriz)","Reçus à encaisser à la main (PDF, 3 par page, avec talon)","Ricevute da incassare a mano (PDF, 3 per pagina, con matrice)","Chitanțe pentru încasare de mână (PDF, 3 pe pagină, cu cotor)","Fatura për arkëtim me dorë (PDF, 3 për faqe, me rrënjë)"),
+    "ΣΤΕΛΕΧΟΣ":L8("STUB","КОЧАН","ABSCHNITT","MATRIZ","TALON","MATRICE","COTOR","RRËNJA"),
+    "μένει στον διαχειριστή":L8("kept by the manager","остава при домоуправителя","bleibt beim Verwalter","queda al administrador","reste au gestionnaire","resta all'amministratore","rămâne la administrator","mbetet te administratori"),
+    "ΑΠΟΔΕΙΞΗ ΕΙΣΠΡΑΞΗΣ ΚΟΙΝΟΧΡΗΣΤΩΝ":L8("SHARED EXPENSES RECEIPT","РАЗПИСКА ЗА ОБЩИ РАЗХОДИ","QUITTUNG NEBENKOSTEN","RECIBO DE GASTOS COMUNES","REÇU DE CHARGES COMMUNES","RICEVUTA SPESE CONDOMINIALI","CHITANȚĂ CHELTUIELI COMUNE","FATURË SHPENZIMESH TË PËRBASHKËTA"),
+    "ΑΠΟΔΕΙΞΗ ΕΙΣΠΡΑΞΗΣ ΘΕΡΜΑΝΣΗΣ":L8("HEATING RECEIPT","РАЗПИСКА ЗА ОТОПЛЕНИЕ","QUITTUNG HEIZUNG","RECIBO DE CALEFACCIÓN","REÇU DE CHAUFFAGE","RICEVUTA RISCALDAMENTO","CHITANȚĂ ÎNCĂLZIRE","FATURË NGROHJEJE"),
+    "Αρ.":L8("No.","№","Nr.","N.º","N°","N.","Nr.","Nr."),
+    "Διαμέρισμα":null,
+    "Από":L8("From","От","Von","De","De","Da","De la","Nga"),
+    "Ποσό μήνα":L8("Amount for the month","Сума за месеца","Monatsbetrag","Importe del mes","Montant du mois","Importo del mese","Suma lunii","Shuma e muajit"),
+    "Προηγούμενα":L8("Previous","Предишни","Vorherige","Anteriores","Précédents","Precedenti","Anterioare","Të mëparshme"),
+    "Σύνολο":null,
+    "Εισπράχθηκαν":L8("Received","Получени","Erhalten","Cobrado","Encaissé","Incassati","Încasat","Arkëtuar"),
+    "Ημερομηνία":L8("Date","Дата","Datum","Fecha","Date","Data","Data","Data"),
+    "Υπογραφή":L8("Signature","Подпис","Unterschrift","Firma","Signature","Firma","Semnătură","Nënshkrimi"),
+    "Εισέπραξε":L8("Collected by","Събрал","Kassiert von","Cobró","Encaissé par","Incassato da","Încasat de","Arkëtoi"),
+    "Όροφος":null,
+    "Όλα τα διαμερίσματα έχουν εξοφλήσει αυτόν τον μήνα.":L8("All apartments have paid this month.","Всички апартаменти са платили този месец.","Alle Wohnungen haben diesen Monat bezahlt.","Todos los pisos han pagado este mes.","Tous les appartements ont payé ce mois-ci.","Tutti gli appartamenti hanno pagato questo mese.","Toate apartamentele au plătit luna aceasta.","Të gjitha apartamentet kanë paguar këtë muaj."),
+    "Αποδείξεις για είσπραξη":L8("Receipts to collect","Разписки за събиране","Quittungen zum Kassieren","Recibos para cobrar","Reçus à encaisser","Ricevute da incassare","Chitanțe de încasat","Fatura për arkëtim")
+  });
+  window.kxTr=tr;
+  const BG={band:"#1E7A4C",soft:"#EAF6EE",line:"#9BD3B0",ink:"#14532D"};
+  function blankCv(t,is,aid){
+    const d=D(t),b=d.bld||{},a=kApt(t,aid)||{code:"?"},p=kPayer(a)||{},heat=kKind(is)==="heat";
+    let s={month:0,pv:0};try{s=kAptSum(t,is,aid)}catch{}
+    const left=Math.max(0,rnd(kRowOwe(is,aid))),pv=+s.pv>.004?rnd(s.pv):0;
+    const W=900,H=390,[cv,c]=hiCanvas(W,H),th=docTheme(),SX=250;
+    c.fillStyle="#ffffff";c.fillRect(0,0,W,H);
+    c.save();c.strokeStyle=BG.band;c.lineWidth=3;c.strokeRect(1.5,1.5,W-3,H-3);c.restore();
+    /* στέλεχος */
+    c.fillStyle=BG.soft;c.fillRect(3,3,SX-3,H-6);
+    kDrawTx(c,tr("ΣΤΕΛΕΧΟΣ"),20,40,{b:1,s:22,c:BG.ink,w:SX-34});
+    kDrawTx(c,tr("μένει στον διαχειριστή"),20,64,{s:14,c:th.sub,w:SX-34});
+    kDrawTx(c,a.code,20,112,{b:1,s:34,c:BG.ink,w:SX-34});
+    kDrawTx(c,kMonthLbl(is.ym),20,142,{s:18,w:SX-34});
+    kDrawTx(c,tr("Ποσό μήνα")+": "+money(left),20,172,{b:1,s:17,w:SX-34});
+    const ln=(x,y,w,lbl,s)=>{kDrawTx(c,lbl,x,y,{s:s||17,c:th.sub});c.save();c.strokeStyle="#7A8794";c.lineWidth=1.2;c.beginPath();c.moveTo(x,y+30);c.lineTo(x+w,y+30);c.stroke();c.restore()};
+    ln(20,206,SX-40,tr("Εισπράχθηκαν")+" (€)");
+    ln(20,262,SX-40,tr("Ημερομηνία"));
+    ln(20,318,SX-40,tr("Εισέπραξε"));
+    /* γραμμή κοπής */
+    c.save();c.strokeStyle=th.sub;c.globalAlpha=.7;c.setLineDash([9,7]);c.beginPath();c.moveTo(SX+.5,8);c.lineTo(SX+.5,H-8);c.stroke();c.restore();
+    kDrawTx(c,"✂",SX-9,H-14,{s:18,c:th.sub});
+    /* απόδειξη */
+    const X=SX+22,R=W-22;
+    c.fillStyle=BG.band;c.fillRect(SX+1,3,W-SX-4,74);
+    kDrawTx(c,kBldNm(b),X,36,{b:1,s:24,c:"#ffffff",w:(R-X)*.48});
+    b.addr&&kDrawTx(c,b.addr,X,62,{s:16,c:"#D6EEDD",w:(R-X)*.48});
+    kDrawTx(c,tr(heat?"ΑΠΟΔΕΙΞΗ ΕΙΣΠΡΑΞΗΣ ΘΕΡΜΑΝΣΗΣ":"ΑΠΟΔΕΙΞΗ ΕΙΣΠΡΑΞΗΣ ΚΟΙΝΟΧΡΗΣΤΩΝ"),R,36,{b:1,s:19,c:"#ffffff",a:"right",w:(R-X)*.5});
+    kDrawTx(c,tr("Αρ.")+" ________",R,63,{s:17,c:"#D6EEDD",a:"right"});
+    let y=118;
+    kDrawTx(c,tr("Διαμέρισμα")+" "+a.code,X,y,{b:1,s:28,c:BG.ink,w:300});
+    kDrawTx(c,tr("Όροφος")+": "+kFloorLbl(a)+" · "+kMonthLbl(is.ym),R,y,{s:19,a:"right",w:R-X-300});
+    y+=40;kDrawTx(c,tr("Από")+": "+(p.name||"________________________"),X,y,{s:20,w:R-X});
+    y+=38;kBox(c,X,y-26,R-X,pv?62:38,BG.soft,BG.line);
+    kDrawTx(c,tr("Ποσό μήνα"),X+12,y,{s:19});kDrawTx(c,money(left),R-12,y,{b:1,s:22,a:"right"});
+    if(pv){y+=28;kDrawTx(c,tr("Προηγούμενα")+": "+money(pv)+"  ·  "+tr("Σύνολο")+": "+money(rnd(left+pv)),R-12,y,{s:17,c:th.red||"#B3261E",a:"right",w:R-X-24})}
+    y+=50;
+    const ln2=(x,y,w,lbl)=>{kDrawTx(c,lbl,x,y,{b:1,s:19});c.font="bold 19px system-ui,sans-serif";const lw=c.measureText(lbl).width+10;c.save();c.strokeStyle="#7A8794";c.lineWidth=1.2;c.beginPath();c.moveTo(x+lw,y+4);c.lineTo(x+w,y+4);c.stroke();c.restore()};
+    ln2(X,y,(R-X)*.55,tr("Εισπράχθηκαν")+" €");
+    ln2(X+(R-X)*.6,y,(R-X)*.4,tr("Ημερομηνία"));
+    y+=56;ln2(X,y,(R-X)*.55,tr("Υπογραφή"));
+    b.mgr&&kDrawTx(c,T("Διαχειριστής")+": "+b.mgr,R,y,{s:16,c:th.sub,a:"right",w:(R-X)*.4});
+    return[cv,H];
+  }
+  window.kBlankRcpts=async function(t,is){
+    try{await ensureLogo()}catch{}
+    const d=D(t),ids=(is.rows||[]).map(r=>r.apt).filter(id=>{const a=kApt(t,id);return a&&!kOfOk(d.apts,a)&&kRowOwe(is,id)>.004});
+    if(!ids.length){toast(tr("Όλα τα διαμερίσματα έχουν εξοφλήσει αυτόν τον μήνα."));return}
+    const cv=kPack(ids.map(id=>blankCv(t,is,id)),3);
+    const nm=`apodeixeis-xeirografes-${is.ym}.pdf`;
+    try{fsSave("export",nm,canvasToPdfBlob(cv),"perm")}catch{}
+    pdfView(cv,nm,"✍️ "+tr("Αποδείξεις για είσπραξη")+" · "+kIsLbl(is));
+  };
   /* ================= είσοδοι ================= */
   window.kLeaveSheet=leaveSheet;
   function install(){
