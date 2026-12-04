@@ -477,7 +477,7 @@
     let h=`<div class="khseg n4">${[["grid",tr("Πίνακας")],["month",tr("Ανά μήνα")],["apt",tr("Ανά διαμέρισμα")],["exp",tr("Έξοδα")]].map(([k,l])=>`<button type="button" data-khm="${k}" class="${st.mode===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
     if(st.mode==="exp")return h+expView(t,all);
     if(Y.length>1)h+=`<div class="khchips">${[["",tr("Όλα")],...Y.map(y=>[y,y])].map(([k,l])=>`<button type="button" data-khy="${k}" class="${st.year===k?"on":""}">${esc(l)}</button>`).join("")}</div>`;
-    const cell=(is,a)=>{const r=is.rows.find(x=>x.apt===a);if(!r)return`<td style="color:var(--muted)">—</td>`;const ow=kRowOwe(is,a);return ow>.004?`<td class="ow khc" data-khpay="${is.id}|${a}" role="button">${money(r.amount)}</td>`:`<td class="ok">${money(r.amount)} ✓</td>`};
+    const cell=(is,a)=>{const r=is.rows.find(x=>x.apt===a);if(!r)return`<td style="color:var(--muted)">—</td>`;const ow=kRowOwe(is,a);return ow>.004?`<td class="ow khc" data-khpay="${is.id}|${a}" role="button">${money(ow)}${ow<r.amount-.004?`<small style="color:var(--muted);font-weight:600">${esc(LANG==="el"?"από":({en:"of",bg:"от",de:"von",es:"de",fr:"sur",it:"su",ro:"din",sq:"nga"})[LANG]||"of")} ${money(r.amount)}</small>`:""}</td>`:`<td class="ok">${money(r.amount)} ✓</td>`};
     const payBtn=(is,a,o)=>`<button type="button" class="khpay" data-khpay="${is.id}|${a}" aria-label="${esc(tr("Εξόφληση"))}">${money(o)} ›</button>`;
     if(st.mode!=="apt")h+=`<div class="khchips" style="padding-top:0"><button type="button" data-khdebt="1" class="${st.debt?"on":""}">💶 ${esc(tr("Μόνο όσοι χρωστάνε"))}</button>${st.mode==="grid"?`<button type="button" data-khpdf="1">${esc(tr("📄 PDF πίνακα"))}</button>`:""}</div>`;
     const Ad=st.debt?A.filter(a=>L.some(i=>kRowOwe(i,a.id)>.004)):A;
@@ -569,7 +569,7 @@
           return;
         }
         const[isId,ap]=pay.dataset.khpay.split("|"),is=kData(t).issues.find(i=>i.id===isId);
-        if(is&&kRowOwe(is,ap)>.004)kPay(t,is,ap,back);
+        if(is&&kRowOwe(is,ap)>.004){const full=kRowOwe(is,ap);kPay(t,is,ap,back);setTimeout(()=>{const x=document.getElementById("kq_a");x&&(x.value=String(full).replace(".",","))},40)}
         return;
       }
       const ka=ev.target.closest&&ev.target.closest("[data-khapt]");
