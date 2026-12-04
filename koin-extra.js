@@ -557,9 +557,10 @@
   const BG={band:"#1E7A4C",soft:"#EAF6EE",line:"#9BD3B0",ink:"#14532D"};
   function blankCv(t,is,aid){
     const d=D(t),b=d.bld||{},a=kApt(t,aid)||{code:"?"},p=kPayer(a)||{},heat=kKind(is)==="heat";
-    let s={month:0,pv:0};try{s=kAptSum(t,is,aid)}catch{}
-    const left=Math.max(0,rnd(kRowOwe(is,aid))),pv=+s.pv>.004?rnd(s.pv):0;
-    const W=900,H=390,[cv,c]=hiCanvas(W,H),th=docTheme(),SX=250;
+    let L=[];try{L=kAptAll(t,is,aid).L.filter(x=>Math.abs(+x.mine||0)>.004).map(x=>[kExpName(t,x),+x.mine])}catch{}
+    if(+is.extra>0){try{const r=(is.rows||[]).find(r=>r.apt===aid),s=rnd(L.reduce((q,x)=>q+x[1],0));r&&r.amount-s>.004&&L.push([is.extraNote||T("έκτακτο"),rnd(r.amount-s)])}catch{}}
+    const left=Math.max(0,rnd(kRowOwe(is,aid)));
+    const W=900,SX=250,X=SX+22,R=W-22,half=Math.ceil(L.length/2),LH=27,H=Math.max(400,330+half*LH+(L.length?20:0)),[cv,c]=hiCanvas(W,H),th=docTheme();
     c.fillStyle="#ffffff";c.fillRect(0,0,W,H);
     c.save();c.strokeStyle=BG.band;c.lineWidth=3;c.strokeRect(1.5,1.5,W-3,H-3);c.restore();
     /* στέλεχος */
@@ -569,32 +570,32 @@
     kDrawTx(c,a.code,20,112,{b:1,s:34,c:BG.ink,w:SX-34});
     kDrawTx(c,kMonthLbl(is.ym),20,142,{s:18,w:SX-34});
     kDrawTx(c,tr("Ποσό μήνα")+": "+money(left),20,172,{b:1,s:17,w:SX-34});
-    const ln=(x,y,w,lbl,s)=>{kDrawTx(c,lbl,x,y,{s:s||17,c:th.sub});c.save();c.strokeStyle="#7A8794";c.lineWidth=1.2;c.beginPath();c.moveTo(x,y+30);c.lineTo(x+w,y+30);c.stroke();c.restore()};
+    const ln=(x,y,w,lbl)=>{kDrawTx(c,lbl,x,y,{s:17,c:th.sub});c.save();c.strokeStyle="#7A8794";c.lineWidth=1.2;c.beginPath();c.moveTo(x,y+30);c.lineTo(x+w,y+30);c.stroke();c.restore()};
     ln(20,206,SX-40,tr("Εισπράχθηκαν")+" (€)");
-    ln(20,262,SX-40,tr("Ημερομηνία"));
-    ln(20,318,SX-40,tr("Εισέπραξε"));
-    /* γραμμή κοπής */
+    ln(20,206+(H-250)/3,SX-40,tr("Ημερομηνία"));
+    ln(20,206+2*(H-250)/3,SX-40,tr("Εισέπραξε"));
     c.save();c.strokeStyle=th.sub;c.globalAlpha=.7;c.setLineDash([9,7]);c.beginPath();c.moveTo(SX+.5,8);c.lineTo(SX+.5,H-8);c.stroke();c.restore();
     kDrawTx(c,"✂",SX-9,H-14,{s:18,c:th.sub});
     /* απόδειξη */
-    const X=SX+22,R=W-22;
     c.fillStyle=BG.band;c.fillRect(SX+1,3,W-SX-4,74);
     kDrawTx(c,kBldNm(b),X,36,{b:1,s:24,c:"#ffffff",w:(R-X)*.48});
     b.addr&&kDrawTx(c,b.addr,X,62,{s:16,c:"#D6EEDD",w:(R-X)*.48});
     kDrawTx(c,tr(heat?"ΑΠΟΔΕΙΞΗ ΕΙΣΠΡΑΞΗΣ ΘΕΡΜΑΝΣΗΣ":"ΑΠΟΔΕΙΞΗ ΕΙΣΠΡΑΞΗΣ ΚΟΙΝΟΧΡΗΣΤΩΝ"),R,36,{b:1,s:19,c:"#ffffff",a:"right",w:(R-X)*.5});
     kDrawTx(c,tr("Αρ.")+" ________",R,63,{s:17,c:"#D6EEDD",a:"right"});
-    let y=118;
-    kDrawTx(c,tr("Διαμέρισμα")+" "+a.code,X,y,{b:1,s:28,c:BG.ink,w:300});
+    let y=114;
+    kDrawTx(c,tr("Διαμέρισμα")+" "+a.code,X,y,{b:1,s:27,c:BG.ink,w:300});
     kDrawTx(c,tr("Όροφος")+": "+kFloorLbl(a)+" · "+kMonthLbl(is.ym),R,y,{s:19,a:"right",w:R-X-300});
-    y+=40;kDrawTx(c,tr("Από")+": "+(p.name||"________________________"),X,y,{s:20,w:R-X});
-    y+=38;kBox(c,X,y-26,R-X,pv?62:38,BG.soft,BG.line);
-    kDrawTx(c,tr("Ποσό μήνα"),X+12,y,{s:19});kDrawTx(c,money(left),R-12,y,{b:1,s:22,a:"right"});
-    if(pv){y+=28;kDrawTx(c,tr("Προηγούμενα")+": "+money(pv)+"  ·  "+tr("Σύνολο")+": "+money(rnd(left+pv)),R-12,y,{s:17,c:th.red||"#B3261E",a:"right",w:R-X-24})}
+    y+=34;kDrawTx(c,tr("Από")+": "+(p.name||"________________________"),X,y,{s:19,w:R-X});
+    if(L.length){y+=14;const cw=(R-X-24)/2;kBox(c,X,y,R-X,half*LH+12,BG.soft,BG.line);
+      L.forEach(([nm,v],i)=>{const col=i<half?0:1,row=i<half?i:i-half,x0=X+12+col*(cw+12),yy=y+24+row*LH;kDrawTx(c,nm,x0,yy,{s:16,w:cw-100});kDrawTx(c,money(v),x0+cw-6,yy,{s:16,b:1,a:"right"})});
+      y+=half*LH+12}
+    y+=34;kBox(c,X,y-25,R-X,38,"#ffffff",BG.band);
+    kDrawTx(c,tr("Ποσό μήνα"),X+12,y,{b:1,s:20});kDrawTx(c,money(left),R-12,y,{b:1,s:23,a:"right",c:BG.ink});
     y+=50;
-    const ln2=(x,y,w,lbl)=>{kDrawTx(c,lbl,x,y,{b:1,s:19});c.font="bold 19px system-ui,sans-serif";const lw=c.measureText(lbl).width+10;c.save();c.strokeStyle="#7A8794";c.lineWidth=1.2;c.beginPath();c.moveTo(x+lw,y+4);c.lineTo(x+w,y+4);c.stroke();c.restore()};
+    const ln2=(x,y,w,lbl)=>{kDrawTx(c,lbl,x,y,{b:1,s:18});c.font="bold 18px system-ui,sans-serif";const lw=c.measureText(lbl).width+10;c.save();c.strokeStyle="#7A8794";c.lineWidth=1.2;c.beginPath();c.moveTo(x+lw,y+4);c.lineTo(x+w,y+4);c.stroke();c.restore()};
     ln2(X,y,(R-X)*.55,tr("Εισπράχθηκαν")+" €");
     ln2(X+(R-X)*.6,y,(R-X)*.4,tr("Ημερομηνία"));
-    y+=56;ln2(X,y,(R-X)*.55,tr("Υπογραφή"));
+    y+=46;ln2(X,y,(R-X)*.55,tr("Υπογραφή"));
     b.mgr&&kDrawTx(c,T("Διαχειριστής")+": "+b.mgr,R,y,{s:16,c:th.sub,a:"right",w:(R-X)*.4});
     return[cv,H];
   }
@@ -607,6 +608,37 @@
     try{fsSave("export",nm,canvasToPdfBlob(cv),"perm")}catch{}
     pdfView(cv,nm,"✍️ "+tr("Αποδείξεις για είσπραξη")+" · "+kIsLbl(is));
   };
+
+  ((o)=>{for(const k in o)if(!(k in TR))TR[k]=o[k]})({
+    "Εκτυπώσεις":L8("Printing","Печат","Drucken","Imprimir","Impressions","Stampe","Tipărire","Printime"),
+    "Για ποια έκδοση":L8("For which issue","За кое издание","Für welche Abrechnung","Para qué emisión","Pour quelle émission","Per quale emissione","Pentru care emitere","Për cilin lëshim"),
+    "Τρόπος αποστολής":L8("Sending method","Начин на изпращане","Versandart","Forma de envío","Mode d'envoi","Modalità di invio","Mod de trimitere","Mënyra e dërgimit"),
+    "χωρίς email":L8("no email","без имейл","keine E-Mail","sin correo","sans e-mail","senza email","fără e-mail","pa email"),
+    "Διάλεξε Messenger και τον παραλήπτη.":L8("Choose Messenger and the recipient.","Избери Messenger и получателя.","Wähle Messenger und den Empfänger.","Elige Messenger y el destinatario.","Choisis Messenger et le destinataire.","Scegli Messenger e il destinatario.","Alege Messenger și destinatarul.","Zgjidh Messenger dhe marrësin."),
+    "Αν το Messenger δεν γράψει μόνο του το μήνυμα, επικόλλησέ το (αντιγράφηκε).":L8("If Messenger does not fill in the message, paste it (it was copied).","Ако Messenger не попълни съобщението, постави го (копирано е).","Wenn Messenger die Nachricht nicht einfügt, füge sie ein (sie wurde kopiert).","Si Messenger no rellena el mensaje, pégalo (se ha copiado).","Si Messenger ne remplit pas le message, colle-le (il a été copié).","Se Messenger non compila il messaggio, incollalo (è stato copiato).","Dacă Messenger nu completează mesajul, lipește-l (a fost copiat).","Nëse Messenger nuk e plotëson mesazhin, ngjite (u kopjua).")
+  });
+  function issTop(t){
+    const d=D(t),b=d.bld||{},last=k=>d.issues.filter(u=>kKind(u)===k).slice(-1)[0],s=last("main"),h=last("heat"),L=d.issues.slice().reverse();
+    const srch=d.apts.length>1?`<div class="kxsearch"><input type="search" enterkeyhint="search" autocomplete="off" data-kxq="${t}" placeholder="${E(tr("Αναζήτηση διαμερίσματος: Α1, όνομα ή τηλέφωνο"))}" aria-label="${E(tr("Αναζήτηση διαμερίσματος: Α1, όνομα ή τηλέφωνο"))}"><div class="kxres"></div></div>`:"";
+    const B=(k,ic,lbl,st)=>`<button type="button" class="btn ${st||"ghost"} wide" data-kxp="${k}" style="width:100%;margin-top:8px${st?"":";border:1.5px solid var(--line)"}">${ic} ${lbl}</button>`;
+    return`<div class="kxiss" data-kxiss="${t}">
+      <div class="kxnew"><button type="button" class="kxbig" data-act="kIssue" data-id="${t}">🧾 ${T("Έκδοση κοινοχρήστων")}<small>${s?T("τελευταία: {m}",{m:kMonthLbl(s.ym)}):T("μοίρασε τα έξοδα του μήνα και στείλ' τα")}</small></button>
+      ${b.heatSep&&!b.noCentral?`<button type="button" class="kxbig kxheat" data-act="kIssueHeat" data-id="${t}">🔥 ${T("Έκδοση θέρμανσης")}<small>${h?T("τελευταία: {m}",{m:kMonthLbl(h.ym)}):T("χωριστό ειδοποιητήριο, με τα χιλιοστά θέρμανσης")}</small></button>`:""}</div>
+      ${L.length?`<details class="kxprint"><summary>🖨 ${E(tr("Εκτυπώσεις"))}</summary><div class="kxpb">
+        ${L.length>1?`<label for="kxp_is">${E(tr("Για ποια έκδοση"))}</label><select id="kxp_is">${L.map(u=>`<option value="${u.id}">${kKind(u)==="heat"?"🔥 ":""}${E(kIsLbl(u))}</option>`).join("")}</select>`:""}
+        ${B("board","📌",T("Για τον πίνακα ανακοινώσεων (Α4, χωρίς ονόματα και τηλέφωνα)"),"amber")}
+        ${B("notes","🖨",T("Ειδοποιητήρια όλων των διαμερισμάτων (PDF, 2 ανά σελίδα)"))}
+        <button type="button" class="btn ghost wide" data-kxp="blank" style="width:100%;margin-top:8px;border:1.5px solid #9BD3B0;background:#EAF6EE;color:#14532D">✍️ ${tr("Αποδείξεις για είσπραξη στο χέρι (PDF, 3 ανά σελίδα, με στέλεχος)")}</button>
+        ${B("pdf","📄",T("Πίνακας κοινοχρήστων με ονόματα (PDF), μόνο για σένα"))}
+      </div></details>`:""}
+      ${srch}</div>`;
+  }
+  document.addEventListener("click",ev=>{const x=ev.target.closest&&ev.target.closest("[data-kxp]");if(!x)return;const w=x.closest("[data-kxiss]");if(!w)return;ev.preventDefault();ev.stopPropagation();const t=w.dataset.kxiss,d=D(t),sel=w.querySelector("#kxp_is"),is=sel?d.issues.find(u=>u.id===sel.value):d.issues.slice(-1)[0];if(!is)return;const k=x.dataset.kxp;
+    if(k==="board")kBoardPdf(t,is);else if(k==="notes")kNoticesPdf(t,is,is.rows.map(r=>r.apt));else if(k==="blank")kBlankRcpts(t,is);else if(k==="pdf")kPdf(t,is)},!0);
+  const ISS_CSS=`.kxiss{margin:0 0 14px}.kxnew{display:grid;gap:8px}.kxbig{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:14px 16px;border:0;border-radius:16px;background:var(--accent,#E5B93C);color:#1b1b1b;font:inherit;font-size:18px;font-weight:800;text-align:left;cursor:pointer}.kxbig small{font-size:13px;font-weight:600;opacity:.8}.kxbig.kxheat{background:#F6C9A8}
+  .kxprint{margin-top:10px;border:2px solid #1F3B5B;border-radius:16px;background:var(--card);overflow:hidden}.kxprint>summary{list-style:none;cursor:pointer;padding:13px 16px;font-size:18px;font-weight:800;background:#1F3B5B;color:#fff;display:flex;align-items:center;justify-content:space-between}.kxprint>summary::-webkit-details-marker{display:none}.kxprint>summary::after{content:"▾";font-size:16px}.kxprint[open]>summary::after{content:"▴"}.kxpb{padding:4px 12px 12px}.kxpb select{width:100%}.kxiss .kxsearch{margin-top:10px}`;
+  try{const st=document.createElement("style");st.textContent=ISS_CSS;document.head.appendChild(st)}catch{}
+  function installIss(){if(typeof kIssuesSheet!="function"||kIssuesSheet.__kx)return;const o=kIssuesSheet;kIssuesSheet=function(t){const r=o.apply(this,arguments);try{const b=$("#shBody");b&&!b.querySelector(".kxiss")&&b.insertAdjacentHTML("afterbegin",issTop(t))}catch{}return r};kIssuesSheet.__kx=1}
   /* ================= είσοδοι ================= */
   window.kLeaveSheet=leaveSheet;
   function install(){
@@ -625,13 +657,13 @@
       if(m)h=h.replace(m[0],tools+m[0]);
       /* η αναζήτηση μπαίνει πρώτη μέσα στο πλέγμα, πάνω από την «Έκδοση κοινοχρήστων» */
       const g=h.indexOf('<div class="kgrid">');
-      if(g>=0&&srch){const k=g+'<div class="kgrid">'.length;h=h.slice(0,k)+srch+h.slice(k)}
+      /* 1.9.129: η αναζήτηση μπήκε μέσα στις «Εκδόσεις και εισπράξεις» */
     }catch{}return h};
     koinPanelHTML.__kx=1;
   }
   document.addEventListener("click",ev=>{
     const op=ev.target.closest&&ev.target.closest("[data-kxopen]");
-    if(op){ev.preventDefault();ev.stopPropagation();const[t,aid]=op.dataset.kxopen.split("|");kAptCard(t,aid);return}
+    if(op){ev.preventDefault();ev.stopPropagation();const[t,aid]=op.dataset.kxopen.split("|");kAptCard(t,aid,op.closest(".kxiss")?()=>kIssuesSheet(t):undefined);return}
     const x=ev.target.closest&&ev.target.closest("[data-kx],[data-kleave]");if(!x)return;
     ev.preventDefault();ev.stopPropagation();
     if(x.dataset.kleave){const[t,aid]=x.dataset.kleave.split("|");leaveSheet(t,aid,()=>kHistSheet(t));return}
@@ -641,4 +673,5 @@
   },!0);
   try{new MutationObserver(attMount).observe(document.documentElement,{childList:!0,subtree:!0})}catch{}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installIss);else installIss();
 })();
