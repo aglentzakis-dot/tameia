@@ -113,6 +113,7 @@
     "ισοψηφία":L8("tie","равенство","Stimmengleichheit","empate","égalité","parità","egalitate","barazim"),
     "📨 Στείλε το αποτέλεσμα":L8("📨 Send the result","📨 Изпрати резултата","📨 Ergebnis senden","📨 Enviar el resultado","📨 Envoyer le résultat","📨 Invia il risultato","📨 Trimite rezultatul","📨 Dërgo rezultatin"),
     "Αποτέλεσμα ψηφοφορίας":L8("Vote result","Резултат от гласуването","Abstimmungsergebnis","Resultado de la votación","Résultat du vote","Risultato della votazione","Rezultatul votului","Rezultati i votimit"),
+    "Πάτα μια κίνηση για διόρθωση ή σβήσιμο.":L8("Tap an entry to fix or delete it.","Докосни запис, за да го коригираш или изтриеш.","Tippe auf einen Eintrag zum Korrigieren oder Löschen.","Toca un movimiento para corregirlo o borrarlo.","Touche une écriture pour la corriger ou la supprimer.","Tocca un movimento per correggerlo o eliminarlo.","Atinge o înregistrare pentru corectare sau ștergere.","Prek një lëvizje për ta korrigjuar ose fshirë."),
     "Αναζήτηση διαμερίσματος: Α1, όνομα ή τηλέφωνο":L8("Find apartment: A1, name or phone","Търсене: А1, име или телефон","Wohnung suchen: A1, Name oder Telefon","Buscar piso: A1, nombre o teléfono","Chercher : A1, nom ou téléphone","Cerca appartamento: A1, nome o telefono","Caută: A1, nume sau telefon","Kërko: A1, emër ose telefon"),
     "Δεν βρέθηκε διαμέρισμα.":L8("No apartment found.","Не е намерен апартамент.","Keine Wohnung gefunden.","No se encontró ningún piso.","Aucun appartement trouvé.","Nessun appartamento trovato.","Niciun apartament găsit.","Nuk u gjet apartament."),
     /* αιτήματα */
@@ -221,7 +222,7 @@
   function apSheet(t){
     const Y=apYears(t);if(!apSt.y||!Y.includes(apSt.y))apSt.y=Y[0];
     const d=apData(t,apSt.y),df=(a,b)=>{const x=rnd(a-b);return(x>0?"+":"")+money(x)};
-    const cat=(C,P)=>{const k=[...new Set([...C.keys(),...P.keys()])].sort((a,b)=>(C.get(b)||0)-(C.get(a)||0));return k.length?`<div class="kxcard">${k.map(n=>`<div class="kxkv"><span>${E(n)}</span><span><b>${money(C.get(n)||0)}</b> <small style="color:var(--muted)">(${tr("Πέρσι")} ${money(P.get(n)||0)})</small></span></div>`).join("")}</div>`:`<p class="note">${E(tr("Δεν υπάρχουν κινήσεις για αυτή τη χρονιά."))}</p>`};
+    const cat=(C,P,dir)=>{const k=[...new Set([...C.keys(),...P.keys()])].sort((a,b)=>(C.get(b)||0)-(C.get(a)||0));return k.length?`<div class="kxcard">${k.map(n=>`<div class="kxkv" data-apcat="${dir}|${E(n)}" role="button" style="cursor:pointer"><span>${E(n)} ›</span><span><b>${money(C.get(n)||0)}</b> <small style="color:var(--muted)">(${tr("Πέρσι")} ${money(P.get(n)||0)})</small></span></div>`).join("")}</div>`:`<p class="note">${E(tr("Δεν υπάρχουν κινήσεις για αυτή τη χρονιά."))}</p>`};
     openSheet({title:"📑 "+tr("Απολογισμός γενικής συνέλευσης"),cancelLabel:T("Πίσω"),body:`
       <div class="kxchips">${Y.map(y=>`<button type="button" data-apy="${y}" class="${y===apSt.y?"on":""}">${y}</button>`).join("")}</div>
       <div class="kxcard">
@@ -232,13 +233,14 @@
         ${d.res!=null?`<div class="kxkv"><span>${E(T("Αποθεματικό"))}</span><b>${money(d.res)}</b></div>`:""}
         <div class="kxkv"><span>${E(tr("Οφειλές σήμερα"))}</span><b style="color:${d.debts.length?"var(--red)":"var(--green)"}">${money(rnd(d.debts.reduce((a,x)=>a+x.o,0)))}</b></div>
       </div>
-      <div class="kxh">${E(tr("Έξοδα ανά κατηγορία"))}</div>${cat(d.oC,d.oP)}
-      <div class="kxh">${E(tr("Έσοδα ανά κατηγορία"))}</div>${cat(d.iC,d.iP)}
+      <div class="kxh">${E(tr("Έξοδα ανά κατηγορία"))}</div>${cat(d.oC,d.oP,"out")}
+      <div class="kxh">${E(tr("Έσοδα ανά κατηγορία"))}</div>${cat(d.iC,d.iP,"in")}
       <label class="toggle" style="margin-top:10px"><input type="checkbox" id="ap_nm" ${apSt.names?"checked":""}>${E(tr("Με ονόματα στις οφειλές"))}</label>
       <p class="note">⚠ ${E(tr("Χωρίς ονόματα, οι οφειλές φαίνονται μόνο με τον κωδικό διαμερίσματος. Πριν μοιράσεις ονόματα οφειλετών σε όλους, βεβαιώσου ότι το επιτρέπει ο κανονισμός ή η απόφαση της συνέλευσης."))}</p>
       <button type="button" class="btn amber" id="ap_pdf" style="width:100%;margin-top:6px">${E(tr("📄 PDF"))} · ${E(tr("ΑΠΟΛΟΓΙΣΜΟΣ {y}",{y:apSt.y}))}</button>`});
     const b=$("#shBody");
-    b.onclick=ev=>{const y=ev.target.closest("[data-apy]");if(y){apSt.y=y.dataset.apy;apSheet(t);return}if(ev.target.closest("#ap_pdf"))apPdf(t)};
+    b.onclick=ev=>{const y=ev.target.closest("[data-apy]");if(y){apSt.y=y.dataset.apy;apSheet(t);return}
+      const cc=ev.target.closest("[data-apcat]");if(cc){const i=cc.dataset.apcat.indexOf("|"),dir=cc.dataset.apcat.slice(0,i),nm=cc.dataset.apcat.slice(i+1),yy=apSt.y;kEntList(t,()=>withBook(t,()=>(PB().ent||[]).filter(e=>!e.del&&e.dir===dir&&String(e.date||"").slice(0,4)===yy&&pKName(e.kind||"kother")===nm)),nm+" · "+yy,()=>apSheet(t));return}if(ev.target.closest("#ap_pdf"))apPdf(t)};
     $("#ap_nm").onchange=e=>{apSt.names=e.target.checked};
   }
   function apPdf(t){
@@ -517,6 +519,15 @@
   }
   document.addEventListener("input",ev=>{const i=ev.target.closest&&ev.target.closest("input[data-kxq]");if(!i)return;const r=i.parentNode.querySelector(".kxres");r&&(r.innerHTML=aptResHTML(i.dataset.kxq,i.value))},!0);
   document.addEventListener("keydown",ev=>{const i=ev.target.closest&&ev.target.closest("input[data-kxq]");if(!i||ev.key!=="Enter")return;ev.preventDefault();const f=aptFind(i.dataset.kxq,i.value)[0];if(f){i.blur();kAptCard(i.dataset.kxq,f.a.id)}},!0);
+
+  /* ================= 🔍 ΚΙΝΗΣΕΙΣ ΠΙΣΩ ΑΠΟ ΕΝΑ ΠΟΣΟ (παντού) ================= */
+  window.kEntList=function(t,get,title,back){
+    if(typeof pBookId!="undefined"&&pBookId!==t){try{setBook(t);render()}catch{}}
+    const L=(typeof get=="function"?get():get)||[],again=()=>kEntList(t,get,title,back);
+    const tot=rnd(L.reduce((s,e)=>s+(pIn(e)?1:-1)*(+e.amount||0),0));
+    openSheet({title,cancelLabel:back?"‹ "+T("Πίσω"):T("Κλείσιμο"),onCancel:back?()=>setTimeout(back,0):null,body:L.length?`<p class="note" style="margin-top:0">${E(tr("Πάτα μια κίνηση για διόρθωση ή σβήσιμο."))} · ${T("Σύνολο")} <b>${money(Math.abs(tot))}</b></p>`+L.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(e=>{let nm="";try{nm=pKName(e.kind)}catch{}return`<button type="button" class="kxrow" data-kxent="${E(e.id)}" style="width:100%;font:inherit;color:var(--ink);text-align:left"><div class="g"><b>${E(fmtD(String(e.date).slice(0,10)))}${e.sub?" · "+E(e.sub):""}</b><small>${E([nm,e.note].filter(Boolean).join(" · "))}${e.createdAt?" · ✍️ "+E(new Date(e.createdAt).toLocaleDateString(LOC())):""}</small></div><b style="color:${pIn(e)?"var(--green)":"var(--red)"};white-space:nowrap">${pIn(e)?"+":"−"}${money(e.amount)}</b><span style="color:var(--muted)">✏️</span></button>`}).join(""):`<div class="empty">${T("Καμία κίνηση σε αυτό το διάστημα.")}</div>`});
+    $("#shBody").onclick=ev=>{const b=ev.target.closest("[data-kxent]");if(!b)return;const e=withBook(t,()=>(PB().ent||[]).find(x=>x.id===b.dataset.kxent));if(!e)return;try{pAfterSet(again)}catch{}pEntryForm(e,e.dir,{__back:()=>{try{pAfterSet(null)}catch{}again()}})};
+  };
 
   /* ================= είσοδοι ================= */
   window.kLeaveSheet=leaveSheet;
