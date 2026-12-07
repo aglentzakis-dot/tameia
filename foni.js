@@ -273,8 +273,14 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
     "🕘 Τελευταίες καταχωρήσεις · όλοι οι μήνες":{en:"🕘 Latest entries · all months",bg:"🕘 Последни записи · всички месеци",de:"🕘 Neueste Einträge · alle Monate",es:"🕘 Últimos registros · todos los meses",fr:"🕘 Dernières saisies · tous les mois",it:"🕘 Ultime registrazioni · tutti i mesi",ro:"🕘 Ultimele înregistrări · toate lunile",sq:"🕘 Regjistrimet e fundit · të gjithë muajt"},
     "Με τη σειρά που τις έγραψες, ακόμα κι αν έχουν ημερομηνία άλλου μήνα. Πάτα μία για διόρθωση ή σβήσιμο.":{en:"In the order you entered them, even if dated in another month. Tap one to fix or delete it.",bg:"По реда на въвеждане, дори с дата от друг месец. Докосни, за да коригираш или изтриеш.",de:"In der Reihenfolge der Eingabe, auch mit Datum eines anderen Monats. Tippen zum Korrigieren oder Löschen.",es:"En el orden en que los escribiste, aunque tengan fecha de otro mes. Toca uno para corregirlo o borrarlo.",fr:"Dans l'ordre de saisie, même datées d'un autre mois. Touche pour corriger ou supprimer.",it:"Nell'ordine di inserimento, anche con data di un altro mese. Tocca per correggere o eliminare.",ro:"În ordinea introducerii, chiar dacă au data altei luni. Atinge pentru corectare sau ștergere.",sq:"Sipas radhës që i shkrove, edhe me datë të një muaji tjetër. Prek për ta korrigjuar ose fshirë."},
     "άλλος μήνας":{en:"other month",bg:"друг месец",de:"anderer Monat",es:"otro mes",fr:"autre mois",it:"altro mese",ro:"altă lună",sq:"muaj tjetër"},
-    "γράφτηκε":{en:"entered",bg:"въведено",de:"erfasst",es:"anotado",fr:"saisi",it:"inserito",ro:"introdus",sq:"shkruar"}
+    "γράφτηκε":{en:"entered",bg:"въведено",de:"erfasst",es:"anotado",fr:"saisi",it:"inserito",ro:"introdus",sq:"shkruar"},
+    "Όλοι οι μήνες":{en:"All months",bg:"Всички месеци",de:"Alle Monate",es:"Todos los meses",fr:"Tous les mois",it:"Tutti i mesi",ro:"Toate lunile",sq:"Të gjithë muajt"},
+    "🕘 Καταχωρήσεις με ημερομηνία":{en:"🕘 Entries dated",bg:"🕘 Записи с дата",de:"🕘 Einträge vom",es:"🕘 Registros con fecha",fr:"🕘 Saisies datées",it:"🕘 Registrazioni con data",ro:"🕘 Înregistrări din",sq:"🕘 Regjistrime me datë"},
+    "Δεν υπάρχει καταχώρηση με ημερομηνία αυτού του μήνα.":{en:"No entry dated in this month.",bg:"Няма запис с дата от този месец.",de:"Kein Eintrag mit Datum in diesem Monat.",es:"No hay registros con fecha de este mes.",fr:"Aucune saisie datée de ce mois.",it:"Nessuna registrazione con data di questo mese.",ro:"Nicio înregistrare din această lună.",sq:"Asnjë regjistrim me datë në këtë muaj."}
   };
+  const RCM={in:"",out:""};
+  const ymOf=v=>{const t=new Date(v);return isNaN(t)?"":t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")};
+  const mLbl=ym=>{try{const[y,m]=ym.split("-").map(Number),s=new Date(y,m-1,1).toLocaleDateString(LOC(),{month:"long",year:"numeric"});return s.charAt(0).toUpperCase()+s.slice(1)}catch{return ym}};
   const tr=k=>{try{if(typeof LANG!="undefined"&&LANG!=="el"){const x=TR[k];return x?(x[LANG]||x.en):T(k)}}catch{}return k};
   const d=v=>{try{return new Date(v).toLocaleDateString(LOC(),{day:"numeric",month:"numeric",year:"2-digit"})}catch{return""}};
   const install=()=>{
@@ -285,11 +291,13 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
       try{
         if(typeof pf=="undefined"||!pf||!pf.dir)return h;
         const dir=pf.dir,[r0,r1]=periodRange();
-        const L=(PB().ent||[]).filter(e=>!e.del&&(dir==="in")===pIn(e)).sort((a,b)=>(b.createdAt||+new Date(b.date)||0)-(a.createdAt||+new Date(a.date)||0)).slice(0,12);
-        if(!L.length)return h;
+        const A=(PB().ent||[]).filter(e=>!e.del&&(dir==="in")===pIn(e)),ms=[...new Set(A.map(e=>ymOf(e.date)).filter(Boolean))].sort().reverse(),sel=ms.includes(RCM[dir])?RCM[dir]:"";
+        const L=A.filter(e=>!sel||ymOf(e.date)===sel).sort((a,b)=>(b.createdAt||+new Date(b.date)||0)-(a.createdAt||+new Date(a.date)||0)).slice(0,sel?300:12);
+        if(!A.length)return h;
         const out=e=>{const t=new Date(e.date);return(r0&&t<r0)||(r1&&t>=r1)};
-        const box=`<div class="panel" style="margin:10px 0 0;padding:10px 12px"><div style="font-weight:800">${esc(tr("🕘 Τελευταίες καταχωρήσεις · όλοι οι μήνες"))}</div>
-          <p class="note" style="margin:2px 0 6px">${esc(tr("Με τη σειρά που τις έγραψες, ακόμα κι αν έχουν ημερομηνία άλλου μήνα. Πάτα μία για διόρθωση ή σβήσιμο."))}</p>
+        const box=`<div class="panel" style="margin:10px 0 0;padding:10px 12px"><div style="font-weight:800">${esc(sel?tr("🕘 Καταχωρήσεις με ημερομηνία")+" "+mLbl(sel):tr("🕘 Τελευταίες καταχωρήσεις · όλοι οι μήνες"))}</div>
+          ${ms.length>1?`<select data-rcm="${dir}" aria-label="${esc(tr("Όλοι οι μήνες"))}" style="width:100%;margin:6px 0 4px;padding:9px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700"><option value="">${esc(tr("Όλοι οι μήνες"))}</option>${ms.map(m=>`<option value="${m}" ${m===sel?"selected":""}>${esc(mLbl(m))}</option>`).join("")}</select>`:""}
+          <p class="note" style="margin:2px 0 6px">${esc(tr("Με τη σειρά που τις έγραψες, ακόμα κι αν έχουν ημερομηνία άλλου μήνα. Πάτα μία για διόρθωση ή σβήσιμο."))}</p>${L.length?"":`<p class="note">${esc(tr("Δεν υπάρχει καταχώρηση με ημερομηνία αυτού του μήνα."))}</p>`}
           ${L.map(e=>{let nm="";try{nm=pKName(e.kind)}catch{}return`<button type="button" data-rcent="${esc(e.id)}" style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left">
             <span style="flex:1;min-width:0"><b style="font-size:14.5px">${esc(d(e.date))}${e.sub?" · "+esc(e.sub):""}</b>${out(e)?` <small style="display:inline-block;padding:1px 6px;border-radius:999px;background:rgba(245,190,40,.25);color:#8A5A00;font-weight:800">⚠ ${esc(tr("άλλος μήνας"))}</small>`:""}
             <small style="display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc([nm,e.note].filter(Boolean).join(" · "))}${e.createdAt?" · ✍️ "+esc(tr("γράφτηκε"))+" "+esc(d(e.createdAt)):""}</small></span>
@@ -301,6 +309,7 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
     };
     vPersonal0.__rc=1;
   };
+  document.addEventListener("change",ev=>{const s=ev.target.closest&&ev.target.closest("[data-rcm]");if(!s)return;RCM[s.dataset.rcm]=s.value;const y=window.scrollY;try{render()}catch{}requestAnimationFrame(()=>{const n=document.querySelector(`[data-rcm="${s.dataset.rcm}"]`);n?n.scrollIntoView({block:"start"}):window.scrollTo(0,y)})},!0);
   document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-rcent]");if(!b)return;ev.preventDefault();ev.stopPropagation();const e=(PB().ent||[]).find(x=>x.id===b.dataset.rcent);e&&pEntryForm(e,e.dir)},!0);
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install);else install();
 })();
