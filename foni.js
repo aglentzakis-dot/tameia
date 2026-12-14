@@ -302,8 +302,8 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
             <span style="flex:1;min-width:0"><b style="font-size:14.5px">${esc(d(e.date))}${e.sub?" · "+esc(e.sub):""}</b>${out(e)?` <small style="display:inline-block;padding:1px 6px;border-radius:999px;background:rgba(245,190,40,.25);color:#8A5A00;font-weight:800">⚠ ${esc(tr("άλλος μήνας"))}</small>`:""}
             <small style="display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc([nm,e.note].filter(Boolean).join(" · "))}${e.createdAt?" · ✍️ "+esc(tr("γράφτηκε"))+" "+esc(d(e.createdAt)):""}</small></span>
             <b style="color:${dir==="in"?"var(--green)":"var(--red)"};white-space:nowrap">${dir==="in"?"+":"−"}${money(e.amount)}</b> <span style="color:var(--muted)">✏️</span></button>`}).join("")}</div>`;
-        const i=h.indexOf('<div class="twobtn" style="padding:10px 0 0">');
-        h=i>=0?h.slice(0,i)+box+h.slice(i):h;
+        const i=h.indexOf('<div class="twobtn" style="padding:10px 0 0">'),j=i>=0?h.indexOf("</div>",i):-1;
+        h=j>=0?h.slice(0,j+6)+box+h.slice(j+6):h+box;
       }catch{}
       return h;
     };
@@ -378,5 +378,21 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
   function install(){gearDot();if(typeof settingsSheet!="function"||settingsSheet.__sa)return;const o=settingsSheet;settingsSheet=function(){const r=o.apply(this,arguments);try{const b=document.getElementById("shBody"),ref=b&&(b.querySelector('[data-act="efmApps"]')||b.querySelector('[data-act="about"]'));if(ref&&typeof setRow=="function"&&!b.querySelector("[data-saopen]")){const w=document.createElement("div");w.innerHTML=setRow("__sa","📤",tr("Στείλε την εφαρμογή σε κάποιον"),tr("με Viber, WhatsApp, μήνυμα ή email"));const row=w.firstElementChild;if(row){row.removeAttribute("data-act");row.dataset.saopen="1";row.style.cursor="pointer";if(!seen()){const d=document.createElement("span");d.className="newdot";row.appendChild(d)}ref.parentNode.insertBefore(row,ref)}}}catch{}return r};settingsSheet.__sa=1}
   document.addEventListener("click",ev=>{const x=ev.target.closest&&ev.target.closest("[data-saopen]");if(!x)return;ev.preventDefault();ev.stopPropagation();sheet()},!0);
   const obs=()=>{const g=document.getElementById("gearBtn");if(!g)return!1;try{new MutationObserver(gearDot).observe(g,{childList:!0,subtree:!0,attributes:!0,attributeFilter:["class"]})}catch{}return!0};obs()||document.addEventListener("DOMContentLoaded",obs);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(install,0));else setTimeout(install,0);
+})();
+
+
+/* 1.9.137 — (α) η «Αποθήκευση» δεν κρύβεται μετά από επιλογή ημερομηνίας/ώρας· (β) στα Κοινόχρηστα τα «＋ Έσοδο / ＋ Έξοδο» πάνω πάνω */
+(()=>{
+  const isTxt=e=>!!e&&(e.tagName==="TEXTAREA"||e.tagName==="INPUT"&&/^(text|search|email|tel|number|url|password|)$/.test(e.type||"")&&!e.readOnly);
+  const refresh=()=>[60,250,600].forEach(n=>setTimeout(()=>{try{const a=document.activeElement;if(!isTxt(a)){document.body.classList.remove("typing","kbon");const k=document.getElementById("kbBar");k&&(k.hidden=!0)}updateKbBar();updateStickBar();fitViewport()}catch{}},n));
+  document.addEventListener("pointerdown",ev=>{const x=ev.target.closest&&ev.target.closest("[data-datefor],[data-clockfor],[data-clearfor],select,#modal input[type=date],#modal input[type=time]");if(!x)return;const a=document.activeElement;if(isTxt(a)&&a!==x){try{a.blur()}catch{}}refresh()},!0);
+  document.addEventListener("change",ev=>{const t=ev.target;if(t&&t.matches&&t.matches('#modal input[type=date],#modal input[type=time],#modal select'))refresh()},!0);
+  window.addEventListener("focus",refresh);document.addEventListener("visibilitychange",()=>{document.hidden||refresh()});
+  const install=()=>{
+    if(typeof vPersonal0!="function"||vPersonal0.__ka)return;const o=vPersonal0;
+    vPersonal0=function(){let h=o.apply(this,arguments);try{if(isXB(pBookId)&&xbRaw(pBookId).tpl==="koin"){const m='<div class="twobtn" style="padding:10px 0 0">',i=h.indexOf(m),j=i>=0?h.indexOf("</div>",i):-1;j>=0&&(h=h.slice(0,i)+h.slice(j+6))}}catch{}return h};vPersonal0.__ka=1;
+    if(typeof koinPanelHTML=="function"&&!koinPanelHTML.__ka){const k=koinPanelHTML;koinPanelHTML=function(){let h=k.apply(this,arguments);try{const m='⚙️</button></div>',i=h.indexOf(m);i>=0&&(h=h.slice(0,i+m.length)+`<div class="twobtn kaddtop" style="margin:10px 0 4px"><button class="btn softin" data-act="pNew" data-dir="in">+ ${T("Έσοδο")}</button><button class="btn softout" data-act="pNew" data-dir="out">+ ${T("Έξοδο")}</button></div>`+h.slice(i+m.length))}catch{}return h};koinPanelHTML.__ka=1}
+  };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(install,0));else setTimeout(install,0);
 })();
