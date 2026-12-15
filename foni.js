@@ -396,3 +396,13 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(install,0));else setTimeout(install,0);
 })();
+
+/* 1.9.138 — η «Καταχώρηση» κρυβόταν όσο έμενε «επιλεγμένο» το πεδίο ημερομηνίας/ώρας μετά το ημερολόγιο του κινητού: η μπάρα πληκτρολογίου ισχύει μόνο για πεδία κειμένου */
+(()=>{const txt=e=>!!e&&(e.tagName==="TEXTAREA"||e.tagName==="INPUT"&&/^(text|search|email|tel|number|url|password|)$/.test(e.type||"")&&!e.readOnly);
+ const fix=()=>{try{const a=document.activeElement;if(!txt(a)){document.body.classList.remove("kbon");const k=document.getElementById("kbBar");k&&(k.hidden=!0)}}catch{}};
+ const W=()=>{if(typeof updateKbBar!="function"||updateKbBar.__dt)return;const o=updateKbBar;updateKbBar=function(){const r=o.apply(this,arguments);fix();return r};updateKbBar.__dt=1};
+ W();document.readyState==="loading"&&document.addEventListener("DOMContentLoaded",W);
+ document.addEventListener("change",ev=>{const t=ev.target;if(t&&t.tagName==="INPUT"&&/^(date|time|datetime-local|month)$/.test(t.type)&&t.closest("#modal")){setTimeout(()=>{try{document.activeElement===t&&t.blur()}catch{}fix()},50)}},!0);
+ document.addEventListener("focusin",ev=>{const t=ev.target;if(t&&t.tagName==="INPUT"&&!txt(t))setTimeout(fix,0)},!0);
+ document.addEventListener("focusout",()=>setTimeout(fix,80),!0);
+})();
