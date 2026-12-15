@@ -359,7 +359,7 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
   };
   const tr=s=>{try{const L=typeof LANG!=="undefined"?LANG:"el";return L==="el"?s:(TRS[s]&&TRS[s][L])||T(s)}catch{return s}};
   const SEEN=()=>(typeof KEY!=="undefined"?KEY:"tameia")+"-seen-sendapp",seen=()=>{try{return localStorage.getItem(SEEN())==="1"}catch{return!0}},mark=()=>{try{localStorage.setItem(SEEN(),"1")}catch{}};
-  const url=()=>"https://tameia.glenapps.gr/";
+  const url=()=>"https://tameia.glenapps.gr/?apo=stalthike";
   const msg=()=>T("Δοκίμασε τα Ταμεία: προσωπικά, εταιρεία, κοινόχρηστα πολυκατοικίας και όσα ταμεία θέλεις, σε μία εφαρμογή. Ο πρώτος μήνας είναι δωρεάν.");
   function gearDot(){try{const g=document.getElementById("gearBtn");if(!g)return;if(!seen()){if(!g.querySelector(".newdot")){const d=document.createElement("span");d.className="newdot";g.appendChild(d)}if(!g.classList.contains("hasnew")){g.classList.add("hasnew");g.dataset.sadot="1"}}else if(g.dataset.sadot){delete g.dataset.sadot;if(!g.dataset.fpdot)g.classList.remove("hasnew")}}catch{}}
   function sheet(){mark();gearDot();const u=url(),m=msg(),full=m+"\n"+u,enc=encodeURIComponent(full);
@@ -405,4 +405,24 @@ const VO_N={μηδεν:0,ενα:1,ενας:1,μια:1,μία:1,δυο:2,δυο:2
  document.addEventListener("change",ev=>{const t=ev.target;if(t&&t.tagName==="INPUT"&&/^(date|time|datetime-local|month)$/.test(t.type)&&t.closest("#modal")){setTimeout(()=>{try{document.activeElement===t&&t.blur()}catch{}fix()},50)}},!0);
  document.addEventListener("focusin",ev=>{const t=ev.target;if(t&&t.tagName==="INPUT"&&!txt(t))setTimeout(fix,0)},!0);
  document.addEventListener("focusout",()=>setTimeout(fix,80),!0);
+})();
+
+/* 1.9.139 — (α) «📤 Στείλε» σε κάθε εφαρμογή μέσα στο «Οι εφαρμογές μας»· (β) όποιος ανοίγει σύνδεσμο που του στάλθηκε βλέπει «Κάνε εγκατάσταση» */
+(()=>{
+  const TR={
+    "Στείλε":{en:"Send",bg:"Изпрати",de:"Senden",es:"Enviar",fr:"Envoyer",it:"Invia",ro:"Trimite",sq:"Dërgo"},
+    "Ο σύνδεσμος αντιγράφηκε.":{en:"Link copied.",bg:"Връзката е копирана.",de:"Link kopiert.",es:"Enlace copiado.",fr:"Lien copié.",it:"Link copiato.",ro:"Link copiat.",sq:"Lidhja u kopjua."},
+    "Κάνε εγκατάσταση":{en:"Install it",bg:"Инсталирай го",de:"Installieren",es:"Instálala",fr:"Installe-la",it:"Installala",ro:"Instaleaz-o",sq:"Instaloje"},
+    "Κάποιος σου έστειλε τα Ταμεία. Κάνε εγκατάσταση για να ανοίγουν με ένα πάτημα από την αρχική οθόνη, σαν κανονική εφαρμογή, και να δουλεύουν και χωρίς σύνδεση.":{en:"Someone sent you Ταμεία. Install it to open it with one tap from the home screen, like a normal app, and use it offline too.",bg:"Някой ти изпрати Ταμεία. Инсталирай, за да се отваря с едно докосване от началния екран и да работи и без връзка.",de:"Jemand hat dir Ταμεία geschickt. Installiere die App, damit sie mit einem Tippen vom Startbildschirm startet und auch offline läuft.",es:"Alguien te envió Ταμεία. Instálala para abrirla con un toque desde la pantalla de inicio y usarla sin conexión.",fr:"Quelqu'un t'a envoyé Ταμεία. Installe-la pour l'ouvrir d'un geste depuis l'écran d'accueil et l'utiliser hors ligne.",it:"Qualcuno ti ha inviato Ταμεία. Installala per aprirla con un tocco dalla schermata iniziale e usarla anche offline.",ro:"Cineva ți-a trimis Ταμεία. Instaleaz-o ca să se deschidă cu o atingere de pe ecranul principal și să meargă și offline.",sq:"Dikush të dërgoi Ταμεία. Instaloje që të hapet me një prekje nga ekrani kryesor dhe të punojë edhe pa lidhje."},
+    "Αργότερα":{en:"Later",bg:"По-късно",de:"Später",es:"Más tarde",fr:"Plus tard",it:"Più tardi",ro:"Mai târziu",sq:"Më vonë"}
+  };
+  const tr=s=>{try{const L=typeof LANG!=="undefined"?LANG:"el";return L==="el"?s:(TR[s]&&TR[s][L])||T(s)}catch{return s}};
+  const tag=u=>{try{const x=new URL(u);if(!/(\.glenapps\.gr|aglentzakis-dot\.github\.io)$/.test(x.hostname))return u;x.searchParams.set("apo","stalthike");return x.toString()}catch{return u}};
+  async function send(name,text,u){const full=(text?name+": "+text:name)+"\n"+u;try{if(navigator.share){await navigator.share({title:name,text:text?name+": "+text:name,url:u});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(full);toast(tr("Ο σύνδεσμος αντιγράφηκε."))}catch{prompt("",u)}}
+  function deco(root){(root||document).querySelectorAll(".efm-page .efm-card").forEach(c=>{if(c.querySelector(".efm-snd"))return;const a=c.querySelector("a.efm-go");if(!a)return;const b=document.createElement("button");b.type="button";b.className="efm-tg efm-snd";b.textContent="📤 "+tr("Στείλε");b.onclick=ev=>{ev.preventDefault();ev.stopPropagation();const nm=(c.querySelector(".efm-tx b")||{}).textContent||"GlenApps",tx=(c.querySelector(".efm-tx span")||{}).textContent||"";send(nm,tx,tag(a.href))};const tg=c.querySelector(".efm-tg");tg?tg.parentNode.insertBefore(b,tg):c.appendChild(b)})}
+  try{new MutationObserver(m=>{for(const r of m)for(const n of r.addedNodes)if(n.nodeType===1&&(n.matches(".efm-page,.efm-card")||n.querySelector&&n.querySelector(".efm-card"))){deco();return}}).observe(document.documentElement,{childList:!0,subtree:!0})}catch{}
+  const st=document.createElement("style");st.textContent=".efm-card{position:relative}.efm-card .efm-snd{margin-right:6px}.efm-card:has(.efm-snd){}.efm-page .efm-card .efm-snd{border-color:#E5B93C!important;color:var(--ink,#1b1b1b)!important}";document.head.appendChild(st);
+  /* προτροπή εγκατάστασης για όποιον άνοιξε σύνδεσμο που του στάλθηκε */
+  function invite(){try{const u=new URL(location.href);if(u.searchParams.get("apo")!=="stalthike")return;u.searchParams.delete("apo");history.replaceState(null,"",u.pathname+(u.search?u.search:"")+u.hash);if(typeof standalone=="function"&&standalone())return;setTimeout(()=>{try{if(document.getElementById("modal")&&document.getElementById("modal").classList.contains("open"))return;openSheet({title:"📲 "+tr("Κάνε εγκατάσταση"),cancelLabel:tr("Αργότερα"),body:`<p style="margin-top:0">${esc(tr("Κάποιος σου έστειλε τα Ταμεία. Κάνε εγκατάσταση για να ανοίγουν με ένα πάτημα από την αρχική οθόνη, σαν κανονική εφαρμογή, και να δουλεύουν και χωρίς σύνδεση."))}</p><button type="button" class="btn amber" id="inv_go" style="width:100%">📲 ${esc(tr("Κάνε εγκατάσταση"))}</button>`});const g=document.getElementById("inv_go");g&&(g.onclick=()=>{closeSheet();typeof doInstallSmart=="function"&&doInstallSmart()})}catch{}},1200)}catch{}}
+  document.readyState==="complete"?invite():window.addEventListener("load",invite);
 })();
